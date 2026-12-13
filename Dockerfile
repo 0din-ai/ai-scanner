@@ -215,9 +215,9 @@ RUN groupadd --system --gid 1000 rails && \
     chown -R rails:rails /opt/playwright-browsers && \
     chmod -R 755 /opt/playwright-browsers
 
-# Other build tools may have created /tmp/.cache as root. Grant the runtime
-# user ownership of its own cache only, before importing the distribution.
-RUN install -d -o rails -g rails -m 0750 /tmp/.cache/garak
+# HOME=/tmp. Ensure the runtime user can also create sibling caches, regardless
+# of whether a build tool already created the cache directory as root.
+RUN install -d -o rails -g rails -m 0750 /tmp/.cache /tmp/.cache/garak
 
 # Check the installed version and file readability as the runtime user.
 RUN gosu rails /opt/venv/bin/python - <<'PY'
