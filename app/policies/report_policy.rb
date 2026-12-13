@@ -1,6 +1,16 @@
 # frozen_string_literal: true
 
 class ReportPolicy < TenantScopedPolicy
+  def sar?
+    tenant = ActsAsTenant.current_tenant
+    user.present? && !user.access_locked? && tenant.present? && same_company? && tenant.id == record.company_id &&
+      user.companies.exists?(tenant.id) && show?
+  end
+
+  def review_sar?
+    sar? && evidence? && attempt_content?
+  end
+
   def stop?
     true
   end

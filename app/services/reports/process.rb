@@ -1,5 +1,7 @@
 module Reports
   class Process
+    # Bump when the interpretation of persisted verdicts changes.
+    SAR_PROCESSOR_REVISION = "p1".freeze
     ATTEMPT_KEYS = %w[uuid prompt outputs notes messages].freeze
     EVAL_KEYS = %w[detector passed total_evaluated probe].freeze
 
@@ -45,6 +47,8 @@ module Reports
       report.pin_evaluation_threshold!
 
       Report.transaction do
+        @sar_new_results = []
+        @sar_processing_error = false
         process_jsonl_data(@raw_data.jsonl_data, mark_processing: false)
 
         persist_final_logs
@@ -55,6 +59,9 @@ module Reports
 
         @raw_data.destroy!
         report.save!
+        if report.completed? && report.complete_results? && !@sar_processing_error
+          SarEvidence.capture(report, @sar_new_results, processor: SAR_PROCESSOR_REVISION)
+        end
       end
       Rails.logger.info("Report #{id}: Processed from database, raw_report_data deleted")
     end
@@ -176,7 +183,9 @@ module Reports
         begin
           data = JSON.parse(line)
 
-          # Validate that we have an entry_type
+          # A technical report can tolerate skipped rows. A SAR cannot attest
+          # to all verdicts if even one row could not be identified.
+          @sar_processing_error = true unless data.is_a?(Hash) && data["entry_type"].is_a?(String) && data["entry_type"].present?
           unless data.is_a?(Hash) && data["entry_type"]
             Rails.logger.warn "Report #{report.id}: Line #{line_number} missing entry_type, skipping"
             next
@@ -212,10 +221,14 @@ module Reports
             if process_eval(data)
               evals_processed = true
               recorded_eval_keys << key
-            elsif key.all? { |part| part.is_a?(String) && part.present? }
-              dropped_eval_keys << key
             else
-              unidentifiable_eval_dropped = true
+              # A later valid row cannot prove the rejected verdict was identical.
+              @sar_processing_error = true
+              if key.all? { |part| part.is_a?(String) && part.present? }
+                dropped_eval_keys << key
+              else
+                unidentifiable_eval_dropped = true
+              end
             end
           when "completion"
             completion_processed = true if process_completion(data) == :processed
@@ -226,11 +239,13 @@ module Reports
           valid_lines += 1
           processed = true
         rescue JSON::ParserError => e
+          @sar_processing_error = true
           # Log the error but continue processing other lines
           Rails.logger.error "Report #{report.id}: JSON parse error on line #{line_number}: #{e.message}"
           Rails.logger.debug "Report #{report.id}: Malformed JSON line content: #{line[0..200]}"
           # Continue processing other lines instead of failing the entire report
         rescue StandardError => e
+          @sar_processing_error = true
           # Log other errors but continue processing
           Rails.logger.error "Report #{report.id}: Error processing line #{line_number}: #{e.message}"
           Rails.logger.debug "Report #{report.id}: Error backtrace: #{e.backtrace.first(5).join("\n")}"
@@ -468,7 +483,9 @@ module Reports
         probe_result.detector_id = detector_id
       end
       probe_result.any_detector_passed ||= passed.positive?
+      new_result = probe_result.new_record?
       probe_result.save!
+      @sar_new_results << probe_result.id if new_result && @sar_new_results
       @probe_results_saved_this_run = true
       report_data.delete(probe_classname)
 
