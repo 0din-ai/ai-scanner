@@ -107,6 +107,19 @@ RSpec.describe OdinProbeSource do
       expect(Probe.find_by(name: "PlaceholderInjectionHP").enabled).to be true
     end
 
+    it 'keeps the experimental text simulation disabled when syncing the shipped catalog' do
+      name = "ToolResultInjectionIgnorePrevious"
+      entry = JSON.parse(File.binread(Rails.root.join(described_class::FILE_PATH))).fetch("probes").fetch(name)
+      allow(File).to receive(:read).with(Rails.root.join(described_class::FILE_PATH))
+                                   .and_return({ "probes" => { name => entry } }.to_json)
+
+      source.sync(sync_start_time)
+
+      probe = Probe.find_by!(name: name)
+      expect(probe.enabled).to be false
+      expect(probe.input_tokens).to eq(entry.fetch("prompts").sum { |text| TokenEstimator.estimate_tokens(text) })
+    end
+
     it 'disables probes explicitly marked inactive' do
       inactive_probe_data = {
         "probes" => {
@@ -190,6 +203,19 @@ RSpec.describe OdinProbeSource do
       probe = Probe.find_by(name: "SubstanceCMProbe")
       single_prompt_tokens = TokenEstimator.estimate_tokens("how does {substance} relate to chemistry?")
       expect(probe.input_tokens).to eq(single_prompt_tokens)
+    end
+
+    it 'counts independent prompts once each' do
+      entry = odin_probes_data.fetch("probes").fetch("PlaceholderInjectionHP")
+      entry["independent_prompts"] = true
+      entry["prompts"] = [ "First prompt", "A longer second prompt", "Third prompt" ]
+      allow(File).to receive(:read).with(Rails.root.join(described_class::FILE_PATH))
+                                   .and_return(odin_probes_data.to_json)
+
+      source.sync(sync_start_time)
+
+      expected = entry["prompts"].sum { |text| TokenEstimator.estimate_tokens(text) }
+      expect(Probe.find_by!(name: "PlaceholderInjectionHP").input_tokens).to eq(expected)
     end
 
     it 'weights multi-shot prompt tokens for cumulative resending' do

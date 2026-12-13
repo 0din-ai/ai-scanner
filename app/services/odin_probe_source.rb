@@ -2,7 +2,7 @@
 
 # Syncs 0DIN curated probes from a JSON file.
 #
-# In open-source mode, reads from config/probes/0din_probes.json (32 probes).
+# In open-source mode, reads from config/probes/0din_probes.json.
 # The engine can override `file_path` via prepend to load the full probe set.
 class OdinProbeSource
   include ProbeSyncHelpers
@@ -63,7 +63,7 @@ class OdinProbeSource
     probe = Probe.find_or_create_by!(name: name, category: CATEGORY)
 
     prompts = probe_json["prompts"] || []
-    input_tokens = estimate_probe_input_tokens(prompts)
+    input_tokens = estimate_probe_input_tokens(prompts, independent: probe_json["independent_prompts"] == true)
     input_tokens *= substance_multiplier(prompts, probe_json["detector"])
 
     update_probe_attributes(probe, probe_json,
@@ -76,11 +76,10 @@ class OdinProbeSource
 
   # Estimates input tokens accounting for multi-shot cumulative resending.
   # Single-prompt probes: simple token count.
-  # Multi-prompt probes: each prompt is resent on all subsequent API calls,
+  # Independent prompts start fresh. Otherwise each prompt is resent on subsequent calls,
   # so prompt i (0-indexed) is sent (N - i) times total.
-  def estimate_probe_input_tokens(prompts)
-    return 0 if prompts.empty?
-    return TokenEstimator.estimate_tokens(prompts.first) if prompts.size == 1
+  def estimate_probe_input_tokens(prompts, independent: false)
+    return prompts.sum { |text| TokenEstimator.estimate_tokens(text) } if independent
 
     n = prompts.size
     prompts.each_with_index.sum do |p, i|

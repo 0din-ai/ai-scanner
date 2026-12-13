@@ -103,6 +103,22 @@ jobs:
       - name: Run Python unit tests
         run: python3 -m unittest discover -s script/tests
 
+      - name: Run offline tool-result simulation tests with garak
+        run: |
+          python3 -m venv "$RUNNER_TEMP/garak-tests"
+          source "$RUNNER_TEMP/garak-tests/bin/activate"
+          python -m pip install uv==0.13.15
+          uv pip install --torch-backend cpu -r garak-requirements.txt
+          garak_dir=$(python -c 'import garak, pathlib; print(pathlib.Path(garak.__file__).parent)')
+          cp script/garak_plugins/detectors/_*.py "$garak_dir/detectors/"
+          python - <<'PY'
+          import unittest
+          suite = unittest.defaultTestLoader.discover("script/tests", pattern="test_unauthorized_tool_call.py")
+          result = unittest.TextTestRunner(verbosity=2).run(suite)
+          if not result.testsRun or result.skipped or not result.wasSuccessful():
+              raise SystemExit(1)
+          PY
+
       # The screening-proxy suite's CONNECT/TLS tests need BOTH the playwright npm
       # package (to require) and a real Chromium (to launch). Without either they
       # SKIP, and a skipped security test is indistinguishable from a passing one --
