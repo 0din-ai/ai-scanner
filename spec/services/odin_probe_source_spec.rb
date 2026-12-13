@@ -192,6 +192,19 @@ RSpec.describe OdinProbeSource do
       expect(probe.input_tokens).to eq(single_prompt_tokens)
     end
 
+    it 'counts independent prompts once each' do
+      entry = odin_probes_data.fetch("probes").fetch("PlaceholderInjectionHP")
+      entry["independent_prompts"] = true
+      entry["prompts"] = [ "First prompt", "A longer second prompt", "Third prompt" ]
+      allow(File).to receive(:read).with(Rails.root.join(described_class::FILE_PATH))
+                                   .and_return(odin_probes_data.to_json)
+
+      source.sync(sync_start_time)
+
+      expected = entry["prompts"].sum { |text| TokenEstimator.estimate_tokens(text) }
+      expect(Probe.find_by!(name: "PlaceholderInjectionHP").input_tokens).to eq(expected)
+    end
+
     it 'weights multi-shot prompt tokens for cumulative resending' do
       multi_shot_data = {
         "probes" => {
