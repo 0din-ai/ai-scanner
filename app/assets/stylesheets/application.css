@@ -397,6 +397,15 @@
   }
 }
 
+/* Keep the scan target picker on the admin palette when Choices loads its own CSS. */
+.choices:has(.targets-select) {
+  color: theme('colors.contentPrimary');
+  --choices-bg-color: theme('colors.backgroundSecondary');
+  --choices-bg-color-dropdown: theme('colors.backgroundPrimary');
+  --choices-highlighted-color: theme('colors.backgroundInversePrimary');
+  --choices-keyline-color: theme('colors.borderPrimary');
+}
+
 /* Dropdown checkmark visibility */
 .dropdown-check.hidden {
   display: none !important;
