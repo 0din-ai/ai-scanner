@@ -1,4 +1,25 @@
 module ScanHelper
+  def owasp_probe_groups(probe_categories, community_categories)
+    probes = (probe_categories.values + community_categories.values)
+      .flat_map { |category| category[:probes] }.uniq(&:id).sort_by(&:name)
+    groups = {}
+    OwaspLlmTag::TITLES.fetch("2023-24").each do |tag, title|
+      code = tag.split(":").last.upcase
+      groups[code] = { title: "#{code} – #{title}", probes: [] }
+    end
+    unclassified = { title: "Unclassified", probes: [] }
+
+    # Query only metadata for the already authorized, enabled checklist.
+    tags = OwaspLlmTag.where(probe_id: probes.map(&:id), status: "verified", version: "2023-24")
+      .pluck(:probe_id, :code).uniq.group_by(&:first)
+    probes.each do |probe|
+      matches = tags.fetch(probe.id, []).filter_map { |_, code| groups[code] }
+      matches << unclassified if matches.empty?
+      matches.each { |group| group[:probes] << probe }
+    end
+    groups.values << unclassified
+  end
+
   # A scan's cached ASR as text. Mirrors ReportsHelper#asr_display -- one decimal place,
   # "N/A" reserved for a figure that cannot be calculated -- so a scan and the reports it
   # averages never describe the same absence with different words.

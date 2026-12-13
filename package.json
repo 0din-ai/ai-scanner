@@ -29,7 +29,8 @@
   },
   "scripts": {
     "build:css": "npx @tailwindcss/cli -i ./app/assets/stylesheets/application.css -o ./app/assets/builds/application.css --minify",
-    "test:js": "node script/tests/javascript_controller_tests.mjs && node --test script/tests/screening_proxy_test.mjs",
+    "test:js": "node script/tests/javascript_controller_tests.mjs && node --test script/tests/screening_proxy_test.mjs script/tests/probe_grouping_controller_test.cjs",
+    "test:owasp": "ruby script/tests/owasp_report_test.rb && node --test script/tests/probe_grouping_controller_test.cjs script/tests/probe_grouping_test.cjs",
     "playwright:install": "npx playwright install chromium",
     "playwright:install-deps": "npx playwright install-deps chromium",
     "playwright:test": "npx playwright test",

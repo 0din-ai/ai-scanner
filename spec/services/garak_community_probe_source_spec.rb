@@ -50,6 +50,7 @@ RSpec.describe GarakCommunityProbeSource do
   end
 
   before do
+    allow(File).to receive(:read).with(Rails.root.join("garak-requirements.txt").to_s).and_call_original
     allow(File).to receive(:read).with(Rails.root.join("config", "taxonomies.json"))
                                  .and_return(taxonomies_json.to_json)
     allow(DataSyncVersion).to receive(:calculate_checksum).and_return('test_checksum')

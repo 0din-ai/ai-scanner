@@ -13,9 +13,13 @@ function debounce(func, wait) {
 }
 
 export default class extends Controller {
-  static targets = ["category", "categoryCheckbox", "probeCheckbox", "content", "chevron", "selectionCount", "selectAllCheckbox", "searchInput", "totalCounter", "autoUpdateContainer", "tooltip", "tokenCounter", "monthlyTokenContainer", "monthlyTokenCounter"]
+  static targets = ["category", "categoryCheckbox", "probeCheckbox", "content", "chevron", "selectionCount", "selectAllCheckbox", "searchInput", "totalCounter", "autoUpdateContainer", "tooltip", "tokenCounter", "monthlyTokenContainer", "monthlyTokenCounter",
+    "grouping", "detector", "detectorControls", "owasp", "mirror", "groupToggle"]
 
   connect() {
+    if (this.hasGroupingTarget) {
+      this.groupingTarget.hidden = false
+    }
     this.runsPerMonth = 0
     this.updateAllCategoryStates()
     this.updateSelectAllState()
@@ -97,7 +101,7 @@ export default class extends Controller {
       probe.checked = isChecked
     })
 
-    this.updateCategoryState({ currentTarget: { dataset: { categoryId } } })
+    this.updateSingleCategoryState(categoryId)
     this.updateSelectAllState()
     this.updateCommunityParentState()
     this.debouncedUpdateTokenCounter()
@@ -205,6 +209,7 @@ export default class extends Controller {
     })
 
     this.updateAllCategoryStates()
+    this.updateSelectAllState()
     this.debouncedUpdateTokenCounter()
   }
 
@@ -295,6 +300,7 @@ export default class extends Controller {
   }
 
   updateSelectAllState() {
+    if (this.hasOwaspTarget) this.syncMirrors()
     const totalProbes = this.probeCheckboxTargets.length
     const checkedProbes = this.probeCheckboxTargets.filter(p => p.checked).length
 
@@ -365,8 +371,84 @@ export default class extends Controller {
   }
 
 
+  switchGrouping({ currentTarget }) {
+    const byOwasp = currentTarget.getAttribute("aria-controls") === this.owaspTarget.id
+    this.groupingTarget.querySelectorAll("button").forEach(button => {
+      button.setAttribute("aria-pressed", String(button === currentTarget))
+    })
+    this.detectorTarget.hidden = byOwasp
+    this.detectorControlsTarget.hidden = byOwasp
+    this.owaspTarget.hidden = !byOwasp
+    if (byOwasp) this.syncMirrors()
+    // Recalculate accordion heights only when the detector panel is measurable.
+    if (!byOwasp && (this.searchInputTarget.value || this.detectorFilterPending)) {
+      this.filterProbes({ target: this.searchInputTarget })
+    }
+  }
+
+  enabledOriginals() {
+    const originals = new Map()
+    for (const input of this.probeCheckboxTargets) {
+      if (!originals.has(input.value) && !input.matches(":disabled")) {
+        originals.set(input.value, input)
+      }
+    }
+    return originals
+  }
+
+  changeMirror({ currentTarget }) {
+    const probe = this.enabledOriginals().get(currentTarget.dataset.probeId)
+    if (probe && probe.checked !== currentTarget.checked) {
+      probe.click()
+    } else {
+      this.syncMirrors()
+    }
+  }
+
+  groupInputs(toggle) {
+    return [...toggle.closest("fieldset").querySelectorAll("input[data-probe-id]")]
+  }
+
+  toggleGroup({ currentTarget }) {
+    if (this.searchInputTarget.value) return this.syncMirrors()
+    const originals = this.enabledOriginals()
+    for (const input of this.groupInputs(currentTarget)) {
+      const original = originals.get(input.dataset.probeId)
+      if (original) original.checked = currentTarget.checked
+    }
+    this.updateAllCategoryStates()
+    this.updateSelectAllState()
+    this.debouncedUpdateTokenCounter()
+  }
+
+  syncMirrors() {
+    const originals = this.enabledOriginals()
+    this.mirrorTargets.forEach(input => {
+      const probe = originals.get(input.dataset.probeId)
+      input.disabled = !probe
+      input.checked = probe?.checked ?? false
+    })
+    for (const toggle of this.groupToggleTargets) {
+      const inputs = this.groupInputs(toggle).filter(input => !input.disabled)
+      const selected = inputs.filter(input => input.checked).length
+      toggle.disabled = !inputs.length || !!this.searchInputTarget.value
+      toggle.checked = selected > 0 && selected === inputs.length
+      toggle.indeterminate = selected > 0 && selected < inputs.length
+    }
+  }
+
   filterProbes(event) {
     const searchTerm = event.target.value.toLowerCase()
+
+    if (this.hasOwaspTarget) {
+      this.mirrorTargets.forEach(input => {
+        const label = input.closest("label")
+        label.style.display = label.textContent.toLowerCase().includes(searchTerm) ? "" : "none"
+      })
+      this.syncMirrors()
+      this.detectorFilterPending = !this.owaspTarget.hidden
+      if (this.detectorFilterPending) return
+    }
 
     this.probeCheckboxTargets.forEach(probe => {
       const label = probe.nextElementSibling?.textContent?.toLowerCase() || ''

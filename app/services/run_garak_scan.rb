@@ -163,6 +163,7 @@ class RunGarakScan
   # scan edited down must equally not shrink a plan this report already exceeded.
   def record_planned_probe_count!
     planned = report.planned_probe_count_for_run
+    record_owasp_snapshot(planned)
     return if planned.nil? || planned.zero?
 
     # Conditional UPDATE, not read-then-write. Two attempts can both read the old value
@@ -189,6 +190,17 @@ class RunGarakScan
     Rails.logger.warn(
       "[RunGarakScan] failed to record planned probe count for #{report.uuid}: #{e.class}: #{e.message}"
     )
+  end
+
+  # Inspect only the already prepared inputs. A reporting failure must leave
+  # both the original plan count and the launch path alone.
+  def record_owasp_snapshot(planned)
+    return unless @remaining_probes && @completed_probes_from_raw_data&.empty?
+    return unless planned == @remaining_probes.size && planned.positive?
+
+    Reports::OwaspSnapshot.capture(report, @execution_token, @remaining_probes)
+  rescue StandardError => e
+    Rails.logger.warn("[RunGarakScan] OWASP snapshot unavailable for report #{report.id} (#{e.class})")
   end
 
   def revoke_execution_token_after_launch_failure

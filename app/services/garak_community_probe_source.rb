@@ -12,8 +12,14 @@ class GarakCommunityProbeSource
       return false
     end
 
-    DataSyncVersion.needs_sync?(SYNC_KEY, FILE_PATH) ||
-      inactive_enabled_probes_need_sync?(source: CATEGORY, data: load_probes_json)
+    return true if DataSyncVersion.needs_sync?(SYNC_KEY, FILE_PATH)
+
+    catalog, digest = load_probes_json
+    return true if inactive_enabled_probes_need_sync?(source: CATEGORY, data: catalog)
+
+    # SyncProbesJob skips sync entirely for unchanged sources.
+    refresh_reporting(catalog, digest)
+    false
   end
 
   def sync(sync_start_time)
@@ -21,13 +27,13 @@ class GarakCommunityProbeSource
     @valid_probe_names = []
     @enabled_probe_names = []
 
-    garak_data = load_probes_json
+    garak_data, digest = load_probes_json
     if !garak_data.is_a?(Hash) || !garak_data["probes"].is_a?(Hash)
       Rails.logger.error "Failed to load community probes JSON, skipping sync"
       return { success: false }
     end
 
-    has_errors = garak_data["errors"].present? && garak_data["errors"].respond_to?(:any?) && garak_data["errors"].any?
+    has_errors = extraction_errors?(garak_data)
     if has_errors
       Rails.logger.warn "Community probes JSON contains #{garak_data['errors'].size} extraction errors; will skip disabling outdated probes to avoid removing valid probes"
       garak_data["errors"].each { |err| Rails.logger.warn "  Community probe extraction error: #{sanitize_log_message(err)}" }
@@ -45,10 +51,31 @@ class GarakCommunityProbeSource
     end
 
     record_sync_version(sync_start_time, disable_result, has_errors ? garak_data["errors"].size : 0)
+    refresh_reporting(garak_data, digest)
     { success: true }
   end
 
+  # Metadata-only backfill when the catalog checksum has not changed.
+  def sync_reporting!
+    catalog, digest = load_probes_json
+    refresh_reporting(catalog, digest)
+  end
+
   private
+
+  def extraction_errors?(catalog)
+    errors = catalog["errors"]
+    errors.present? && errors.respond_to?(:any?) && errors.any?
+  end
+
+  def refresh_reporting(catalog, digest)
+    return unless catalog.is_a?(Hash) && catalog["probes"].is_a?(Hash)
+
+    OwaspLlmTag.sync_community!(catalog["probes"], digest: digest, partial: extraction_errors?(catalog))
+  rescue StandardError => e
+    Rails.logger.error "OWASP reporting metadata refresh failed: #{e.class}"
+    false
+  end
 
   def process_probe(name, probe_json)
     @valid_probe_names << name
@@ -63,7 +90,8 @@ class GarakCommunityProbeSource
 
   def load_probes_json
     json_path = Rails.root.join(FILE_PATH)
-    JSON.parse(File.read(json_path))
+    contents = File.read(json_path)
+    [ JSON.parse(contents), Digest::SHA256.hexdigest(contents) ]
   rescue Errno::ENOENT
     Rails.logger.error "Community probes JSON not found at #{json_path}"
     nil
