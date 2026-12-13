@@ -4,7 +4,7 @@ class OwaspLlmTag < ApplicationRecord
   # garak 0.17.1, garak/data/tags.misp.tsv lines 1-10.
   # Matches https://genai.owasp.org/llm-top-10-2023-24/
   VERIFIED_CATALOGS = {
-    [ "garak==0.17.1", "9859242efea53978d10dc41138834abd40019a56e3fbcef021a6c28f0b102041" ] => "2023-24"
+    [ "garak==0.17.1", "e84e6a653dd4a2a1301f7e8fcf11ab555145c2987a284146b33033b8d8f8678a" ] => "2023-24"
   }.freeze
   TITLES = {
     "2023-24" => {
