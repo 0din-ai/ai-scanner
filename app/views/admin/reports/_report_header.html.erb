@@ -29,6 +29,13 @@
       color: :gray,
       size: :base
     }
+    if !impersonating? && report.sar_evidence_digest.present? && report.completed? && report.complete_results? &&
+        report.retry_count.zero? && !report.parent_report_id && !report.child_report && policy(report).sar?
+      action_buttons << {
+        label: "View SAR", path: report_sar_path(report), data: { turbo: false },
+        icon: "icon-external-link", variant: :default, color: :gray, size: :base
+      }
+    end
     if policy(report).json_export?
       action_buttons << {
         label: "Export to JSON",

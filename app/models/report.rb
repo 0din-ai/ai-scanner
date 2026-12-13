@@ -1,12 +1,12 @@
 class Report < ApplicationRecord
   include VariantDefaults
 
-  attr_readonly :owasp_snapshot
-  self.filter_attributes += %w[owasp_snapshot]
+  attr_readonly :owasp_snapshot, :sar_evidence_digest
+  self.filter_attributes += %w[owasp_snapshot sar_evidence_digest]
 
   # The execution plan contains internal probe identities, including in nested exports.
   def serializable_hash(options = nil)
-    super.except("owasp_snapshot")
+    super.except("owasp_snapshot", "sar_evidence_digest")
   end
 
   acts_as_tenant :company

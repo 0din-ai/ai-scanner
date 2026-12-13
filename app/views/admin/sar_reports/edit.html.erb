@@ -1,0 +1,38 @@
+<main class="review">
+  <nav><%= link_to "Back to SAR", report_sar_path(@report) %> <%= link_to "Technical report", report_path(@report) %></nav>
+  <h1>Review findings</h1>
+  <% if notice %><p role="status"><%= notice %></p><% end %>
+  <p>Choose only a condition you verified against the original evidence. Two distinct active accounts must agree. A conflicting decision keeps the impact unrated. Only your own selection is shown here.</p>
+  <p><%= Reports::SarCatalog::DISCLAIMER %>. Catalog v<%= Reports::SarCatalog::VERSION %>. Forms expire after 20 minutes.</p>
+  <% if @items.empty? %><p>No findings to review.</p><% end %>
+  <% @items.each do |item| %>
+    <article>
+      <h2><%= item[:reference] %> · <%= item[:name] || "Restricted test" %></h2>
+      <% if item[:name] %>
+        <% if @indices.key?(item[:result_id]) %>
+          <%= link_to "Review original evidence", report_path(@report, tab: "evidence", probe_result_id: item[:result_id], attempt_index: @indices[item[:result_id]]), target: "_blank", rel: "noopener noreferrer" %>
+        <% else %>
+          <%= link_to "Review evidence (no individual positive verdict recorded)", report_path(@report, tab: "evidence"), target: "_blank", rel: "noopener noreferrer" %>
+        <% end %>
+        <%= form_with url: report_sar_path(@report), method: :post, local: true do %>
+          <%= hidden_field_tag :binding_token, item[:token], id: nil %>
+          <fieldset><legend>Observed condition</legend>
+            <% Reports::SarCatalog::RULES.each do |key, rule| %>
+              <label><%= radio_button_tag :rule_key, key, item[:rule] == key, id: nil, required: true %>
+                <b><%= rule[:impact] %> · <%= rule[:title] %></b> — <%= rule[:condition] %>
+              </label>
+            <% end %>
+          </fieldset>
+          <label><input type="checkbox" name="confirmed" value="1" required> I verified this condition against the evidence for this finding.</label>
+          <button type="submit">Save review</button>
+        <% end %>
+      <% else %>
+        <p>This test is restricted and cannot be rated. You can still withdraw an earlier review.</p>
+      <% end %>
+      <% if item[:rule] && item[:rule] != "withdraw" %>
+        <%= button_to "Withdraw my review", report_sar_path(@report), params: { binding_token: item[:token], rule_key: "withdraw" }, class: "secondary" %>
+      <% end %>
+    </article>
+  <% end %>
+</main>
+<p class="print-only">Review controls are private. Use the SAR page for printing.</p>

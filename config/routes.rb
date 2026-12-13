@@ -46,6 +46,7 @@ Rails.application.routes.draw do
     resources :probes, only: [ :index, :show ]
 
     resources :reports, only: [ :index, :show, :destroy ] do
+      resource :sar, only: [ :show, :edit, :create ], controller: "sar_reports"
       member do
         post :stop
         get :asr_history

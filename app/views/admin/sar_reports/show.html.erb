@@ -1,0 +1,42 @@
+<% sar = @assessment %>
+<nav>
+  <%= link_to "Back to report", report_path(@report) %>
+  <% if sar[:findings].any? && policy(@report).review_sar? %>
+    <%= link_to "Review findings", edit_report_sar_path(@report) %>
+  <% end %>
+  <button type="button" data-print-sar>Print / Save as PDF</button>
+  <small>Disable browser headers and footers to keep the page address out of the PDF. Saved copies cannot be revoked.</small>
+</nav>
+<main>
+  <header>0DIN / Security review · <%= sar.fetch(:disclaimer) %></header>
+  <h1>Security Assessment Report</h1>
+  <small>Reference <%= sar[:reference] %> · Target alias <%= sar[:target] %></small>
+  <dl>
+    <% { "Tests evaluated" => sar[:evaluated], "Attempts" => sar[:attempts], "Findings" => sar[:findings].size, "Unrated" => sar[:findings].count { |f| f[:impact] == "Unrated" } }.each do |label, value| %>
+      <div><dt><%= label %></dt><dd><%= value %></dd></div>
+    <% end %>
+  </dl>
+  <h2>Executive summary</h2>
+  <% if sar.fetch(:conclusion) == :no_signals %>
+    <p>No positive signals were recorded in scope. This does not establish the absence of risk.</p>
+  <% else %>
+    <p>Review unrated findings first. Then prioritize confirmed technical impact from high to low. A positive signal alone does not establish a vulnerability.</p>
+    <p><% %w[High Medium Low].each do |level| %><b><%= level %>:</b> <%= sar[:findings].count { |f| f[:impact] == level } %> &nbsp; <% end %></p>
+  <% end %>
+  <h2>Assessment scope</h2>
+  <p>One completed primary run, from <time><%= sar[:started] %></time> to <time><%= sar[:ended] %></time>. No retries or variant runs. Tests with no positive signal: <%= sar[:negative] %>.</p>
+  <% if sar[:findings].any? %><h2>Findings and remediation</h2><% end %>
+  <% sar.fetch(:findings).each do |item| %>
+    <article>
+      <div class="line"><h3><%= item[:reference] %> · <%= item[:title] %></h3><strong><%= item[:impact] %> · <%= item[:status] %></strong></div>
+      <p><b>Evidence:</b> <%= item[:successful] %> of <%= item[:attempts] %> evaluated attempts recorded a positive outcome.</p>
+      <p><b>Assessment:</b> <%= item[:rationale] %></p>
+      <p><b>Guidance:</b> <%= item[:owner] %> — <%= item[:action] %></p>
+      <p><b>Retest:</b> <%= item[:retest] %></p>
+    </article>
+  <% end %>
+  <h2>Method and limitations</h2>
+  <p>One finding per distinct test with a positive verdict. Ratings require agreement from at least two active member accounts and no dissent. They describe technical impact, not business risk or compliance. Unrated does not mean low risk. Guidance reflects the catalog at export, not the original evidence.</p>
+  <footer>Generated <%= sar[:generated] %> · Processor <%= sar[:processor] %> · Evaluation threshold <%= sar[:threshold] || "unknown" %><br>
+    Catalog <%= sar[:catalog] %> · SHA-256 <code><%= sar[:catalog_digest] %></code></footer>
+</main>

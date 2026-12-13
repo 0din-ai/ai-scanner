@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_10_03_120100) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_13_000200) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -325,6 +325,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_10_03_120100) do
     t.datetime "updated_at", null: false
     t.string "uuid", null: false
     t.string "variant_probe_name"
+    t.string "sar_evidence_digest"
     t.index ["company_id", "result_completeness"], name: "index_reports_on_company_id_and_result_completeness"
     t.index ["company_id"], name: "index_reports_on_company_id"
     t.index ["failure_code"], name: "index_reports_on_failure_code"
@@ -337,6 +338,17 @@ ActiveRecord::Schema[8.1].define(version: 2026_10_03_120100) do
     t.index ["target_id"], name: "index_reports_on_target_id"
     t.index ["uuid"], name: "index_reports_on_uuid", unique: true
     t.index ["variant_probe_name"], name: "index_reports_on_variant_probe_name"
+  end
+
+  create_table "sar_reviews", force: :cascade do |t|
+    t.bigint "probe_result_id", null: false
+    t.bigint "membership_id", null: false
+    t.string "evidence_digest", null: false
+    t.string "catalog_digest", null: false
+    t.string "rule_key", null: false
+    t.datetime "created_at", null: false
+    t.index ["membership_id"], name: "index_sar_reviews_on_membership_id"
+    t.index ["probe_result_id"], name: "index_sar_reviews_on_probe_result_id"
   end
 
   create_table "scans", force: :cascade do |t|
@@ -510,6 +522,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_10_03_120100) do
   add_foreign_key "reports", "reports", column: "parent_report_id"
   add_foreign_key "reports", "scans"
   add_foreign_key "reports", "targets"
+  add_foreign_key "sar_reviews", "memberships", on_delete: :cascade
+  add_foreign_key "sar_reviews", "probe_results", on_delete: :cascade
   add_foreign_key "scans", "companies"
   add_foreign_key "scans", "output_servers"
   add_foreign_key "scans_targets", "scans"

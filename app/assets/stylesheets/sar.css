@@ -1,0 +1,41 @@
+* { box-sizing: border-box; }
+body { margin: 0; background: #edf2f4; color: #162e40; font: 16px/1.45 system-ui, sans-serif; }
+main, nav { max-width: 860px; margin: 18px auto; padding: 20px; overflow-wrap: anywhere; }
+main { background: white; padding: clamp(16px,5vw,48px); }
+nav, .line { display: flex; gap: 10px; justify-content: space-between; align-items: center; flex-wrap: wrap; }
+a { color: #105957; }
+button { background: #105957; color: white; padding: 11px 16px; border: none; border-radius: 7px; cursor: pointer; font: inherit; }
+button.secondary { background: white; color: #105957; border: 1px solid; margin-top: 10px; }
+header, footer { font-weight: 650; font-size: .85em; color: #155d60; }
+header { border-bottom: 2px solid; padding-bottom: 9px; }
+h1 { letter-spacing: -.035em; line-height: 1.1; margin: .6em 0 .25em; }
+h2 { font-size: 1.18em; margin: 1em 0 .35em; break-after: avoid; }
+h3, p { margin: .35em 0; }
+h3 { font-size: 1em; flex: 1 1 220px; }
+small { color: #405a67; }
+dl { display: grid; grid-template-columns: repeat(4,1fr); gap: 6px; margin: 1em 0; }
+dl div { border: 1px solid #bdd1d4; padding: .65em; border-radius: 6px; }
+dt { font-size: .85em; }
+dd { margin: 0; color: #155d60; font-weight: bold; font-size: 1.55em; }
+article { break-inside: avoid; border-left: 3px solid #155d60; background: #f4f8f8; padding: .65em 1em; margin: 10px 0; }
+strong { color: #794201; }
+footer { margin-top: 18px; padding-top: 8px; border-top: 1px solid #b9d0d1; }
+fieldset { margin: 1em 0; border: 1px solid #9fb4b9; min-width: 0; }
+label { display: block; cursor: pointer; padding: .5em 0; }
+.print-only { display: none; }
+@media screen and (max-width: 520px) {
+  dl { grid-template-columns: 1fr 1fr; }
+  nav, main { margin: 0; }
+}
+@page {
+  size: auto; margin: 15mm 14mm;
+  @top-left { content: 'SECURITY ASSESSMENT REPORT'; font: 8pt Arial; color: #155d60; }
+  @bottom-right { content: 'NOT AN ATTESTATION    /    ' counter(page) ' of ' counter(pages); font: 8pt Arial; color: #155d60; }
+}
+@media print {
+  nav, .review { display: none; }
+  .print-only { display: block; }
+  body, main { background: white; margin: 0; max-width: none; padding: 0; font: 9.5pt/1.32 Arial, sans-serif; }
+  article { print-color-adjust: exact; }
+  header { font-size: 9pt; }
+}

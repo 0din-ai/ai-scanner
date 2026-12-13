@@ -162,6 +162,17 @@ module Reports
       @query = query.to_s.delete(SEPARATOR_CHARACTER).strip.presence
     end
 
+    # Use the same de-duplicated ordinals as the evidence drawer, without
+    # materializing any prompts or responses in the review UI.
+    def first_attempt_indices
+      sql = <<~SQL.squish
+        SELECT DISTINCT ON (pr.id) pr.id AS result_id, elem.ord - 1 AS attempt_index
+        #{from_clause}
+        ORDER BY pr.id, elem.first_ord
+      SQL
+      select(sql).to_h { |row| [ row["result_id"], row["attempt_index"] ] }
+    end
+
     def rows(limit: DEFAULT_PER_PAGE, offset: 0)
       sql = <<~SQL.squish
         SELECT pr.id AS probe_result_id,
