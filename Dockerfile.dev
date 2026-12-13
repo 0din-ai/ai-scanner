@@ -1,4 +1,4 @@
-ARG NODE_VERSION=24.22.1
+ARG NODE_VERSION=24.24.0
 FROM node:${NODE_VERSION}-bookworm-slim AS node
 FROM ruby:4.0.10-slim
 
@@ -41,7 +41,7 @@ RUN apt-get update && apt-get install -y \
     apt-get update && \
     apt-get install -y postgresql-client-18
 
-RUN npm install --global npm@12.2.1
+RUN npm install --global npm@12.2.3
 
 # Install Rust (latest stable version)
 RUN curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y
