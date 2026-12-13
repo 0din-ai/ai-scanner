@@ -229,6 +229,12 @@ PY
 RUN gosu rails sh -c 'HOME=/tmp /opt/venv/bin/garak --list_probes' \
     || echo "WARNING: garak probe cache pre-warming failed (non-fatal, will retry at runtime)"
 
+# A first-boot rewrite would invalidate the reviewed OWASP catalog digest.
+RUN gosu rails sh -ec 'catalog=/rails/config/probes/community_probes.json; \
+    before=$(sha256sum "$catalog"); \
+    HOME=/tmp /opt/venv/bin/python /rails/script/extract_community_probes.py; \
+    test "$before" = "$(sha256sum "$catalog")" || { echo "Community catalog differs from the installed distribution" >&2; exit 1; }'
+
 # Note: No USER directive — container starts as root so the entrypoint can
 # fix bind-mount ownership before dropping to rails via gosu.
 # See bin/docker-entrypoint for the privilege-drop logic.

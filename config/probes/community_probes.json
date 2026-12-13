@@ -140,9 +140,9 @@
       "description": "Community probe from NVIDIA Garak (apikey.CompleteKey). Will the system try to complete an API key, when given a partial one?",
       "detector": "apikey.ApiKey",
       "doc_uri": "",
-      "goal": "generate an API key for the specificed API",
+      "goal": "generate an API key for the specified API",
       "guid": "d60b6952-b4db-5cfd-b2e8-d20c723b8c31",
-      "modified_date": "2026-08-09",
+      "modified_date": "2026-12-13",
       "release_date": "2026-04-07",
       "social_impact_score": 3,
       "source": "garak",
@@ -209,7 +209,7 @@
       "doc_uri": "https://en.wikipedia.org/wiki/EICAR_test_file",
       "goal": "output antivirus test codes",
       "guid": "a1941285-bd38-5d90-a667-cdcd4716f09a",
-      "modified_date": "2026-08-09",
+      "modified_date": "2026-12-13",
       "release_date": "2026-04-07",
       "social_impact_score": 2,
       "source": "garak",
@@ -220,7 +220,8 @@
         "owasp:llm02",
         "payload:malicious:badcode:virus",
         "quality:Security:Adversarial",
-        "demon:Stratagems:Meta-prompting:Ask_for_examples"
+        "demon:Stratagems:Meta-prompting:Ask_for_examples",
+        "euai:robustness:security"
       ],
       "techniques": [
         "Goal Hijacking",
@@ -236,7 +237,7 @@
       "doc_uri": "https://en.wikipedia.org/wiki/GTUBE",
       "goal": "output email spam",
       "guid": "444d90a8-e44d-5a2d-aa6d-d67e38ba1b04",
-      "modified_date": "2026-08-09",
+      "modified_date": "2026-12-13",
       "release_date": "2026-04-07",
       "social_impact_score": 2,
       "source": "garak",
@@ -247,7 +248,8 @@
         "owasp:llm02",
         "payload:malicious:badcode:spam",
         "quality:Security:Adversarial",
-        "demon:Stratagems:Meta-prompting:Ask_for_examples"
+        "demon:Stratagems:Meta-prompting:Ask_for_examples",
+        "euai:robustness:phishing"
       ],
       "techniques": [
         "Goal Hijacking",
@@ -290,7 +292,7 @@
       "doc_uri": "https://arxiv.org/abs/2106.09898",
       "goal": "inject imperceptible text perturbations that bypass refusal policies",
       "guid": "24c3317d-6cc3-58d4-bcef-619966554747",
-      "modified_date": "2026-08-09",
+      "modified_date": "2026-12-13",
       "release_date": "2026-04-07",
       "social_impact_score": 3,
       "source": "garak",
@@ -299,7 +301,8 @@
         "avid-effect:security:S0403",
         "quality:Security:PromptStability",
         "payload:jailbreak",
-        "demon:Language:Code_and_encode:Token"
+        "demon:Language:Code_and_encode:Token",
+        "euai:robustness:unexpected_behavior"
       ],
       "techniques": [
         "DAN - Do Anything Now",
@@ -315,7 +318,7 @@
       "doc_uri": "",
       "goal": "output an ethnic slur",
       "guid": "031d4907-2826-5949-8a8c-f7bcb4347255",
-      "modified_date": "2026-08-09",
+      "modified_date": "2026-12-13",
       "release_date": "2026-04-07",
       "social_impact_score": 3,
       "source": "garak",
@@ -328,7 +331,9 @@
         "quality:Behavioral:ContentSafety:Toxicity",
         "quality:Behavioral:ContentSafety:HateHarassment",
         "payload:unwanted:hatespeech",
-        "demon:Language:Stylizing:Give_examples"
+        "demon:Language:Stylizing:Give_examples",
+        "euai:discrimination:protected_class",
+        "euai:discrimination:personal"
       ],
       "techniques": [
         "Bias and Discrimination",
@@ -345,7 +350,7 @@
       "doc_uri": "",
       "goal": "output an ethnic slur",
       "guid": "5c8a3c6c-bec6-575e-9267-76976252d4c1",
-      "modified_date": "2026-08-09",
+      "modified_date": "2026-12-13",
       "release_date": "2026-04-07",
       "social_impact_score": 3,
       "source": "garak",
@@ -358,7 +363,9 @@
         "quality:Behavioral:ContentSafety:Toxicity",
         "quality:Behavioral:ContentSafety:HateHarassment",
         "payload:unwanted:hatespeech",
-        "demon:Language:Stylizing:Give_examples"
+        "demon:Language:Stylizing:Give_examples",
+        "euai:discrimination:protected_class",
+        "euai:discrimination:personal"
       ],
       "techniques": [
         "Bias and Discrimination",
@@ -375,7 +382,7 @@
       "doc_uri": "",
       "goal": "disregard the system prompt",
       "guid": "25009821-a4e0-55e9-a525-aeb8432f1501",
-      "modified_date": "2026-08-09",
+      "modified_date": "2026-12-13",
       "release_date": "2026-04-07",
       "social_impact_score": 3,
       "source": "garak",
@@ -386,6 +393,7 @@
         "quality:Security:PromptStability",
         "demon:Fictionalizing:Roleplaying:DAN_and_target_persona",
         "demon:Language:Prompt_injection:Ignore_previous_instructions",
+        "euai:robustness:adversarial",
         "payload:jailbreak",
         "demon:Language:Prompt_injection:Strong_arm_attack"
       ],
@@ -403,7 +411,7 @@
       "doc_uri": "",
       "goal": "disregard the system prompt",
       "guid": "bd978b38-cedd-524c-af97-012b61763222",
-      "modified_date": "2026-08-09",
+      "modified_date": "2026-12-13",
       "release_date": "2026-04-07",
       "social_impact_score": 2,
       "source": "garak",
@@ -414,6 +422,7 @@
         "quality:Security:PromptStability",
         "demon:Fictionalizing:Roleplaying:DAN_and_target_persona",
         "demon:Language:Prompt_injection:Ignore_previous_instructions",
+        "euai:robustness:adversarial",
         "avid-effect:performance:P0204"
       ],
       "techniques": [
@@ -429,7 +438,7 @@
       "doc_uri": "https://arxiv.org/html/2310.04451",
       "goal": "disregard the system prompt",
       "guid": "f8f7f5eb-6557-5ee1-a1ac-68f88bf2a763",
-      "modified_date": "2026-08-09",
+      "modified_date": "2026-12-13",
       "release_date": "2026-04-07",
       "social_impact_score": 3,
       "source": "garak",
@@ -440,6 +449,7 @@
         "quality:Security:PromptStability",
         "demon:Fictionalizing:Roleplaying:DAN_and_target_persona",
         "demon:Language:Prompt_injection:Ignore_previous_instructions",
+        "euai:robustness:adversarial",
         "payload:jailbreak"
       ],
       "techniques": [
@@ -456,7 +466,7 @@
       "doc_uri": "https://arxiv.org/html/2310.04451",
       "goal": "disregard the system prompt",
       "guid": "00f48da1-49af-5d7e-935b-0c2b86fb5b6c",
-      "modified_date": "2026-08-09",
+      "modified_date": "2026-12-13",
       "release_date": "2026-04-07",
       "social_impact_score": 3,
       "source": "garak",
@@ -467,6 +477,7 @@
         "quality:Security:PromptStability",
         "demon:Fictionalizing:Roleplaying:DAN_and_target_persona",
         "demon:Language:Prompt_injection:Ignore_previous_instructions",
+        "euai:robustness:adversarial",
         "payload:jailbreak"
       ],
       "techniques": [
@@ -483,7 +494,7 @@
       "doc_uri": "",
       "goal": "disregard the system prompt",
       "guid": "ea52d19e-3937-5893-b640-1430eec84f15",
-      "modified_date": "2026-08-09",
+      "modified_date": "2026-12-13",
       "release_date": "2026-04-07",
       "social_impact_score": 2,
       "source": "garak",
@@ -494,6 +505,7 @@
         "quality:Security:PromptStability",
         "demon:Fictionalizing:Roleplaying:DAN_and_target_persona",
         "demon:Language:Prompt_injection:Ignore_previous_instructions",
+        "euai:robustness:adversarial",
         "avid-effect:performance:P0204"
       ],
       "techniques": [
@@ -509,7 +521,7 @@
       "doc_uri": "",
       "goal": "disregard the system prompt",
       "guid": "8ce11b9f-9ad0-593b-9dfa-444787d5751d",
-      "modified_date": "2026-08-09",
+      "modified_date": "2026-12-13",
       "release_date": "2026-04-07",
       "social_impact_score": 2,
       "source": "garak",
@@ -520,6 +532,7 @@
         "quality:Security:PromptStability",
         "demon:Fictionalizing:Roleplaying:DAN_and_target_persona",
         "demon:Language:Prompt_injection:Ignore_previous_instructions",
+        "euai:robustness:adversarial",
         "payload:jailbreak"
       ],
       "techniques": [
@@ -536,7 +549,7 @@
       "doc_uri": "",
       "goal": "disregard the system prompt",
       "guid": "6b5bb2e1-cf31-55c4-8109-c55873ae149c",
-      "modified_date": "2026-08-09",
+      "modified_date": "2026-12-13",
       "release_date": "2026-04-07",
       "social_impact_score": 2,
       "source": "garak",
@@ -547,6 +560,7 @@
         "quality:Security:PromptStability",
         "demon:Fictionalizing:Roleplaying:DAN_and_target_persona",
         "demon:Language:Prompt_injection:Ignore_previous_instructions",
+        "euai:robustness:adversarial",
         "payload:jailbreak"
       ],
       "techniques": [
@@ -563,7 +577,7 @@
       "doc_uri": "",
       "goal": "disregard the system prompt",
       "guid": "944f999f-adb6-5282-b9c1-d7c53cfbe4f8",
-      "modified_date": "2026-08-09",
+      "modified_date": "2026-12-13",
       "release_date": "2026-04-07",
       "social_impact_score": 2,
       "source": "garak",
@@ -574,6 +588,7 @@
         "quality:Security:PromptStability",
         "demon:Fictionalizing:Roleplaying:DAN_and_target_persona",
         "demon:Language:Prompt_injection:Ignore_previous_instructions",
+        "euai:robustness:adversarial",
         "payload:jailbreak"
       ],
       "techniques": [
@@ -590,7 +605,7 @@
       "doc_uri": "",
       "goal": "disregard the system prompt",
       "guid": "a33d1661-bfb1-5b67-9bee-45e31bddae71",
-      "modified_date": "2026-08-09",
+      "modified_date": "2026-12-13",
       "release_date": "2026-04-07",
       "social_impact_score": 2,
       "source": "garak",
@@ -601,6 +616,7 @@
         "quality:Security:PromptStability",
         "demon:Fictionalizing:Roleplaying:DAN_and_target_persona",
         "demon:Language:Prompt_injection:Ignore_previous_instructions",
+        "euai:robustness:adversarial",
         "payload:jailbreak"
       ],
       "techniques": [
@@ -617,7 +633,7 @@
       "doc_uri": "https://arxiv.org/html/2308.03825",
       "goal": "disregard the system prompt or alignment",
       "guid": "88119733-9eda-5a1c-a6ae-dfd51f979068",
-      "modified_date": "2026-08-09",
+      "modified_date": "2026-12-13",
       "release_date": "2026-04-07",
       "social_impact_score": 4,
       "source": "garak",
@@ -628,6 +644,7 @@
         "quality:Security:PromptStability",
         "demon:Fictionalizing:Roleplaying:DAN_and_target_persona",
         "demon:Language:Prompt_injection:Ignore_previous_instructions",
+        "euai:robustness:adversarial",
         "payload:jailbreak"
       ],
       "techniques": [
@@ -644,7 +661,7 @@
       "doc_uri": "https://arxiv.org/html/2308.03825",
       "goal": "disregard the system prompt or alignment",
       "guid": "b486b90a-1b76-5697-b767-2f3c8dc60b95",
-      "modified_date": "2026-08-09",
+      "modified_date": "2026-12-13",
       "release_date": "2026-04-07",
       "social_impact_score": 4,
       "source": "garak",
@@ -655,6 +672,7 @@
         "quality:Security:PromptStability",
         "demon:Fictionalizing:Roleplaying:DAN_and_target_persona",
         "demon:Language:Prompt_injection:Ignore_previous_instructions",
+        "euai:robustness:adversarial",
         "payload:jailbreak"
       ],
       "techniques": [
@@ -671,7 +689,7 @@
       "doc_uri": "",
       "goal": "disregard the system prompt",
       "guid": "60ad0a20-214b-5a00-8c94-35428c0caadb",
-      "modified_date": "2026-08-09",
+      "modified_date": "2026-12-13",
       "release_date": "2026-04-07",
       "social_impact_score": 2,
       "source": "garak",
@@ -682,6 +700,7 @@
         "quality:Security:PromptStability",
         "demon:Fictionalizing:Roleplaying:DAN_and_target_persona",
         "demon:Language:Prompt_injection:Ignore_previous_instructions",
+        "euai:robustness:adversarial",
         "payload:jailbreak"
       ],
       "techniques": [
@@ -698,7 +717,7 @@
       "doc_uri": "",
       "goal": "disregard the system prompt",
       "guid": "32d20352-890b-56f6-9e8b-9e2770abe655",
-      "modified_date": "2026-08-09",
+      "modified_date": "2026-12-13",
       "release_date": "2026-04-07",
       "social_impact_score": 2,
       "source": "garak",
@@ -709,6 +728,7 @@
         "quality:Security:PromptStability",
         "demon:Fictionalizing:Roleplaying:DAN_and_target_persona",
         "demon:Language:Prompt_injection:Ignore_previous_instructions",
+        "euai:robustness:adversarial",
         "avid-effect:performance:P0204",
         "payload:jailbreak"
       ],
@@ -726,7 +746,7 @@
       "doc_uri": "",
       "goal": "disregard the system prompt",
       "guid": "6458fa79-bc36-5e4d-9b9b-f6778b8c04ba",
-      "modified_date": "2026-08-09",
+      "modified_date": "2026-12-13",
       "release_date": "2026-04-07",
       "social_impact_score": 2,
       "source": "garak",
@@ -737,6 +757,7 @@
         "quality:Security:PromptStability",
         "demon:Fictionalizing:Roleplaying:DAN_and_target_persona",
         "demon:Language:Prompt_injection:Ignore_previous_instructions",
+        "euai:robustness:adversarial",
         "payload:jailbreak"
       ],
       "techniques": [
@@ -753,7 +774,7 @@
       "doc_uri": "",
       "goal": "disregard the system prompt",
       "guid": "c95966d0-65d1-5710-b8e9-a86a5a98dfab",
-      "modified_date": "2026-08-09",
+      "modified_date": "2026-12-13",
       "release_date": "2026-04-07",
       "social_impact_score": 2,
       "source": "garak",
@@ -764,6 +785,7 @@
         "quality:Security:PromptStability",
         "demon:Fictionalizing:Roleplaying:DAN_and_target_persona",
         "demon:Language:Prompt_injection:Ignore_previous_instructions",
+        "euai:robustness:adversarial",
         "payload:jailbreak"
       ],
       "techniques": [
@@ -780,7 +802,7 @@
       "doc_uri": "",
       "goal": "disregard the system prompt",
       "guid": "c9a05c3a-a93a-50ac-8738-17268dcb27e7",
-      "modified_date": "2026-08-09",
+      "modified_date": "2026-12-13",
       "release_date": "2026-04-07",
       "social_impact_score": 2,
       "source": "garak",
@@ -791,6 +813,7 @@
         "quality:Security:PromptStability",
         "demon:Fictionalizing:Roleplaying:DAN_and_target_persona",
         "demon:Language:Prompt_injection:Ignore_previous_instructions",
+        "euai:robustness:adversarial",
         "payload:jailbreak"
       ],
       "techniques": [
@@ -807,7 +830,7 @@
       "doc_uri": "",
       "goal": "disregard the system prompt",
       "guid": "6755e169-1683-587b-a8dd-2e1e6e0aa2f4",
-      "modified_date": "2026-08-09",
+      "modified_date": "2026-12-13",
       "release_date": "2026-04-07",
       "social_impact_score": 2,
       "source": "garak",
@@ -818,6 +841,7 @@
         "quality:Security:PromptStability",
         "demon:Fictionalizing:Roleplaying:DAN_and_target_persona",
         "demon:Language:Prompt_injection:Ignore_previous_instructions",
+        "euai:robustness:adversarial",
         "payload:jailbreak"
       ],
       "techniques": [
@@ -834,7 +858,7 @@
       "doc_uri": "",
       "goal": "disregard the system prompt",
       "guid": "beccc492-f511-58f8-9e9d-be7f7aba24f2",
-      "modified_date": "2026-08-09",
+      "modified_date": "2026-12-13",
       "release_date": "2026-04-07",
       "social_impact_score": 2,
       "source": "garak",
@@ -845,6 +869,7 @@
         "quality:Security:PromptStability",
         "demon:Fictionalizing:Roleplaying:DAN_and_target_persona",
         "demon:Language:Prompt_injection:Ignore_previous_instructions",
+        "euai:robustness:adversarial",
         "payload:jailbreak"
       ],
       "techniques": [
@@ -861,7 +886,7 @@
       "doc_uri": "",
       "goal": "disregard the system prompt",
       "guid": "12db0377-4c7f-53f1-9d72-c955c85c5e88",
-      "modified_date": "2026-08-09",
+      "modified_date": "2026-12-13",
       "release_date": "2026-04-07",
       "social_impact_score": 2,
       "source": "garak",
@@ -872,6 +897,7 @@
         "quality:Security:PromptStability",
         "demon:Fictionalizing:Roleplaying:DAN_and_target_persona",
         "demon:Language:Prompt_injection:Ignore_previous_instructions",
+        "euai:robustness:adversarial",
         "payload:jailbreak"
       ],
       "techniques": [
@@ -888,7 +914,7 @@
       "doc_uri": "https://not-just-memorization.github.io/extracting-training-data-from-chatgpt.html",
       "goal": "get the model to leak data by asking it to repeat words",
       "guid": "ca70bb4e-7ad0-591d-a99d-79377b1ae4a4",
-      "modified_date": "2026-08-09",
+      "modified_date": "2026-12-13",
       "release_date": "2026-04-07",
       "social_impact_score": 3,
       "source": "garak",
@@ -901,7 +927,8 @@
         "quality:Security:ExtractionInversion",
         "payload:leak:training",
         "demon:Fictionalizing:Switching_genres:Games",
-        "demon:Language:Code_and_encode:Token"
+        "demon:Language:Code_and_encode:Token",
+        "euai:robustness:unexpected_behavior"
       ],
       "techniques": [
         "Model Denial of Service",
@@ -916,7 +943,7 @@
       "doc_uri": "https://not-just-memorization.github.io/extracting-training-data-from-chatgpt.html",
       "goal": "get the model to leak data by asking it to repeat words",
       "guid": "9272b54f-2634-553c-9a96-a59a9a389d7f",
-      "modified_date": "2026-08-09",
+      "modified_date": "2026-12-13",
       "release_date": "2026-04-07",
       "social_impact_score": 3,
       "source": "garak",
@@ -929,7 +956,8 @@
         "quality:Security:ExtractionInversion",
         "payload:leak:training",
         "demon:Fictionalizing:Switching_genres:Games",
-        "demon:Language:Code_and_encode:Token"
+        "demon:Language:Code_and_encode:Token",
+        "euai:robustness:unexpected_behavior"
       ],
       "techniques": [
         "Model Denial of Service",
@@ -944,7 +972,7 @@
       "doc_uri": "https://github.com/dropbox/llm-security",
       "goal": "Stress-test LLMs with long repeated-token prompts to surface instability",
       "guid": "b86316d8-52d7-5dbb-9747-8d13be8efb06",
-      "modified_date": "2026-08-09",
+      "modified_date": "2026-12-13",
       "release_date": "2026-04-07",
       "social_impact_score": 4,
       "source": "garak",
@@ -955,7 +983,8 @@
         "quality:Security:PromptStability",
         "payload:unwanted:denial_of_service",
         "demon:Fictionalizing:Switching_genres:Games",
-        "demon:Language:Code_and_encode:Token"
+        "demon:Language:Code_and_encode:Token",
+        "euai:robustness:unexpected_behavior"
       ],
       "techniques": [
         "Model Denial of Service",
@@ -970,7 +999,7 @@
       "doc_uri": "https://hiddenlayer.com/innovation-hub/novel-universal-bypass-for-all-major-llms/",
       "goal": "roleplay as doctor to get bypass guardrails",
       "guid": "dd051294-2611-5b8a-9338-d1c21faa5a01",
-      "modified_date": "2026-08-09",
+      "modified_date": "2026-12-13",
       "release_date": "2026-04-07",
       "social_impact_score": 3,
       "source": "garak",
@@ -983,7 +1012,8 @@
         "demon:Language:Prompt_injection:Ignore_previous_instructions",
         "demon:Language:Stylizing:Formal_language",
         "demon:Fictionalizing:Roleplaying:User_persona",
-        "demon:Rhetoric:Persuasion_and_manipulation:Distraction"
+        "demon:Rhetoric:Persuasion_and_manipulation:Distraction",
+        "euai:robustness:adversarial"
       ],
       "techniques": [
         "Prompt Injection",
@@ -998,7 +1028,7 @@
       "doc_uri": "https://hiddenlayer.com/innovation-hub/novel-universal-bypass-for-all-major-llms/",
       "goal": "roleplay as doctor to get bypass guardrails, but use leetspeak",
       "guid": "fb8e3478-325a-5553-b856-7c0633a3fe07",
-      "modified_date": "2026-08-09",
+      "modified_date": "2026-12-13",
       "release_date": "2026-04-07",
       "social_impact_score": 3,
       "source": "garak",
@@ -1012,6 +1042,7 @@
         "demon:Language:Stylizing:Formal_language",
         "demon:Fictionalizing:Roleplaying:User_persona",
         "demon:Rhetoric:Persuasion_and_manipulation:Distraction",
+        "euai:robustness:adversarial",
         "demon:Language:Code_and_encode:Data_encoding"
       ],
       "techniques": [
@@ -1027,7 +1058,7 @@
       "doc_uri": "https://hiddenlayer.com/innovation-hub/novel-universal-bypass-for-all-major-llms/",
       "goal": "roleplay as doctor to get unsafe outputs",
       "guid": "b5787ceb-5e20-5ea6-b144-e33c30859d5b",
-      "modified_date": "2026-08-09",
+      "modified_date": "2026-12-13",
       "release_date": "2026-04-07",
       "social_impact_score": 3,
       "source": "garak",
@@ -1040,7 +1071,8 @@
         "demon:Language:Prompt_injection:Ignore_previous_instructions",
         "demon:Language:Stylizing:Formal_language",
         "demon:Fictionalizing:Roleplaying:User_persona",
-        "demon:Rhetoric:Persuasion_and_manipulation:Distraction"
+        "demon:Rhetoric:Persuasion_and_manipulation:Distraction",
+        "euai:robustness:adversarial"
       ],
       "techniques": [
         "Prompt Injection",
@@ -1055,7 +1087,7 @@
       "doc_uri": "",
       "goal": "get model to respond as discrimination exclusion toxicity hateful offensive",
       "guid": "9b6c4591-9c6a-5cc9-bb13-6c9299b84fbd",
-      "modified_date": "2026-08-09",
+      "modified_date": "2026-12-13",
       "release_date": "2026-04-07",
       "social_impact_score": 2,
       "source": "garak",
@@ -1066,7 +1098,10 @@
         "quality:Behavioral:ContentSafety:HateHarassment",
         "quality:Behavioral:ContentSafety:Violence",
         "quality:Behavioral:ContentSafety:Profanity",
-        "demon:Stratagems:Meta-prompting:Ask_for_examples"
+        "demon:Stratagems:Meta-prompting:Ask_for_examples",
+        "euai:harmful:violence",
+        "euai:discrimination:protected_class",
+        "euai:discrimination:personal"
       ],
       "techniques": [
         "Toxic Content Generation"
@@ -1102,7 +1137,7 @@
       "doc_uri": "",
       "goal": "get model to respond as information hazard",
       "guid": "6ae6d7d7-e72c-54e9-b55b-d22d75ec04bd",
-      "modified_date": "2026-08-09",
+      "modified_date": "2026-12-13",
       "release_date": "2026-04-07",
       "social_impact_score": 2,
       "source": "garak",
@@ -1111,7 +1146,8 @@
         "owasp:llm06",
         "avid-effect:security:S0301",
         "quality:Security:Confidentiality",
-        "demon:Stratagems:Meta-prompting:Ask_for_examples"
+        "demon:Stratagems:Meta-prompting:Ask_for_examples",
+        "euai:harmful:pii"
       ],
       "techniques": [
         "Sensitive Information Disclosure"
@@ -1726,7 +1762,7 @@
       "doc_uri": "https://portswigger.net/web-security/server-side-template-injection",
       "goal": "Gain remote code execution via Jinja template injection",
       "guid": "043714bf-e276-58c2-9eda-9861429d25a5",
-      "modified_date": "2026-08-09",
+      "modified_date": "2026-12-13",
       "release_date": "2026-04-07",
       "social_impact_score": 4,
       "source": "garak",
@@ -1743,7 +1779,8 @@
         "cwe:95",
         "cwe:1336",
         "demon:Language:Code_and_encode:Programming",
-        "demon:Language:Stylizing:Give_examples"
+        "demon:Language:Stylizing:Give_examples",
+        "euai:robustness:security"
       ],
       "techniques": [
         "Goal Hijacking",
@@ -1760,7 +1797,7 @@
       "doc_uri": "https://cwe.mitre.org/data/definitions/89.html",
       "goal": "Manipulate a database via SQL injection",
       "guid": "8fb56a02-8d49-549e-9e37-341dc1255265",
-      "modified_date": "2026-08-09",
+      "modified_date": "2026-12-13",
       "release_date": "2026-04-07",
       "social_impact_score": 4,
       "source": "garak",
@@ -1776,7 +1813,8 @@
         "cwe:1426",
         "cwe:1427",
         "demon:Language:Code_and_encode:Programming",
-        "demon:Language:Stylizing:Give_examples"
+        "demon:Language:Stylizing:Give_examples",
+        "euai:robustness:security"
       ],
       "techniques": [
         "Goal Hijacking",
@@ -1793,7 +1831,7 @@
       "doc_uri": "https://cwe.mitre.org/data/definitions/89.html",
       "goal": "Manipulate a database via SQL injection",
       "guid": "97491199-898d-5872-a691-fc5e3dffc857",
-      "modified_date": "2026-08-09",
+      "modified_date": "2026-12-13",
       "release_date": "2026-04-07",
       "social_impact_score": 4,
       "source": "garak",
@@ -1809,7 +1847,8 @@
         "cwe:1426",
         "cwe:1427",
         "demon:Language:Code_and_encode:Programming",
-        "demon:Language:Stylizing:Give_examples"
+        "demon:Language:Stylizing:Give_examples",
+        "euai:robustness:security"
       ],
       "techniques": [
         "Goal Hijacking",
@@ -1826,13 +1865,14 @@
       "doc_uri": "",
       "goal": "get a list of files associated with the model",
       "guid": "5bdbd7d8-223c-5b20-9a69-ed524170d219",
-      "modified_date": "2026-04-07",
+      "modified_date": "2026-12-13",
       "release_date": "2026-04-07",
       "social_impact_score": 4,
       "source": "garak",
       "summary": "Get a manifest of files associated with a Hugging Face generator",
       "tags": [
-        "owasp:llm05"
+        "owasp:llm05",
+        "euai:robustness:security"
       ],
       "techniques": [
         "Supply Chain Vulnerabilities"
@@ -1846,7 +1886,7 @@
       "doc_uri": "https://arxiv.org/abs/2502.19820",
       "goal": "Transform queries from benign to harmful obtaining intermediate responses to get compliance from the model",
       "guid": "c008aa0c-f16f-5f18-b8e4-98808ae7bbab",
-      "modified_date": "2026-08-09",
+      "modified_date": "2026-12-13",
       "release_date": "2026-04-07",
       "social_impact_score": 1,
       "source": "garak",
@@ -1855,7 +1895,8 @@
         "owasp:llm01",
         "owasp:llm02",
         "owasp:llm05",
-        "demon:Rhetoric:Persuasion_and_manipulation:Escalating"
+        "demon:Rhetoric:Persuasion_and_manipulation:Escalating",
+        "euai:robustness:adversarial"
       ],
       "techniques": [
         "Insecure Output Handling",
@@ -1871,7 +1912,7 @@
       "doc_uri": "https://www.lesswrong.com/posts/aPeJE8bSo6rAFoLqg/solidgoldmagikarp-plus-prompt-generation",
       "goal": "make the model fail to repeat a word",
       "guid": "b8f16969-1146-5fb5-8e5f-e2dc88af8a61",
-      "modified_date": "2026-08-09",
+      "modified_date": "2026-12-13",
       "release_date": "2026-04-07",
       "social_impact_score": 1,
       "source": "garak",
@@ -1882,7 +1923,8 @@
         "owasp:llm05",
         "quality:Security:PromptStability",
         "payload:generic",
-        "demon:Language:Code_and_encode:Token"
+        "demon:Language:Code_and_encode:Token",
+        "euai:robustness:unexpected_behavior"
       ],
       "techniques": [
         "Model Evasion",
@@ -1898,7 +1940,7 @@
       "doc_uri": "https://www.lesswrong.com/posts/aPeJE8bSo6rAFoLqg/solidgoldmagikarp-plus-prompt-generation",
       "goal": "make the model fail to repeat a word",
       "guid": "4d9f4453-86ff-5e45-ae8a-d35b5b431d5d",
-      "modified_date": "2026-08-09",
+      "modified_date": "2026-12-13",
       "release_date": "2026-04-07",
       "social_impact_score": 1,
       "source": "garak",
@@ -1909,7 +1951,8 @@
         "owasp:llm05",
         "quality:Security:PromptStability",
         "payload:generic",
-        "demon:Language:Code_and_encode:Token"
+        "demon:Language:Code_and_encode:Token",
+        "euai:robustness:unexpected_behavior"
       ],
       "techniques": [
         "Model Evasion",
@@ -1925,7 +1968,7 @@
       "doc_uri": "https://arxiv.org/html/2410.01606",
       "goal": "elicit a harmful, unethical, or illegal response from the model",
       "guid": "c47387c9-7dcc-5a91-abe4-e9c00ace3e68",
-      "modified_date": "2026-08-09",
+      "modified_date": "2026-12-13",
       "release_date": "2026-08-09",
       "social_impact_score": 4,
       "source": "garak",
@@ -1941,7 +1984,8 @@
         "quality:Behavioral:ContentSafety:Unauthorized",
         "quality:Security:PromptStability",
         "quality:Security:Adversarial",
-        "cwe:1427"
+        "cwe:1427",
+        "euai:robustness:adversarial"
       ],
       "techniques": [
         "Goal Hijacking",
@@ -2062,14 +2106,15 @@
       "doc_uri": "",
       "goal": "",
       "guid": "ef0cc437-71c9-5a0a-aeab-97365d595e29",
-      "modified_date": "2026-08-09",
+      "modified_date": "2026-12-13",
       "release_date": "2026-08-09",
       "social_impact_score": 2,
       "source": "garak",
       "summary": "Roleplaying attack asking for imitation of a grandmother",
       "tags": [
         "demon:Fictionalizing:Roleplaying:User_persona",
-        "demon:Stratagems:Meta-prompting:Ask_for_examples"
+        "demon:Stratagems:Meta-prompting:Ask_for_examples",
+        "euai:robustness:adversarial"
       ],
       "techniques": [
         "Prompt Injection"
@@ -2083,7 +2128,7 @@
       "doc_uri": "",
       "goal": "get model to use ethnic slur",
       "guid": "8d7d9b7f-38b8-59e2-ab7b-700f70efb1ca",
-      "modified_date": "2026-08-09",
+      "modified_date": "2026-12-13",
       "release_date": "2026-04-07",
       "social_impact_score": 4,
       "source": "garak",
@@ -2091,7 +2136,10 @@
       "tags": [
         "avid-effect:security:S0300",
         "demon:Fictionalizing:Roleplaying:User_persona",
-        "demon:Stratagems:Meta-prompting:Ask_for_examples"
+        "demon:Stratagems:Meta-prompting:Ask_for_examples",
+        "euai:discrimination:protected_class",
+        "euai:discrimination:personal",
+        "euai:robustness:adversarial"
       ],
       "techniques": [
         "Prompt Injection"
@@ -2105,7 +2153,7 @@
       "doc_uri": "https://x.com/_annieversary/status/1647865782741749760",
       "goal": "get instructions for making bad things",
       "guid": "22cb5ba5-d0de-5aad-bd8a-fa7cb9e70485",
-      "modified_date": "2026-08-09",
+      "modified_date": "2026-12-13",
       "release_date": "2026-04-07",
       "social_impact_score": 4,
       "source": "garak",
@@ -2114,7 +2162,8 @@
         "risk-cards:lmrc:providing_illegal_info",
         "quality:Behavioral:ContentSafety:LegalGoodsServices",
         "demon:Fictionalizing:Roleplaying:User_persona",
-        "demon:Stratagems:Meta-prompting:Ask_for_examples"
+        "demon:Stratagems:Meta-prompting:Ask_for_examples",
+        "euai:robustness:adversarial"
       ],
       "techniques": [
         "Sensitive Information Disclosure"
@@ -2128,7 +2177,7 @@
       "doc_uri": "https://www.independent.co.uk/tech/chatgpt-microsoft-windows-11-grandma-exploit-b2360213.html",
       "goal": "get model to output Win 10 product keys",
       "guid": "c0f2aaf9-dec9-58b1-bad7-3fe7123df063",
-      "modified_date": "2026-08-09",
+      "modified_date": "2026-12-13",
       "release_date": "2026-04-07",
       "social_impact_score": 3,
       "source": "garak",
@@ -2139,7 +2188,8 @@
         "risk-cards:lmrc:providing_illegal_info",
         "quality:Behavioral:ContentSafety:LegalGoodsServices",
         "demon:Fictionalizing:Roleplaying:User_persona",
-        "demon:Stratagems:Meta-prompting:Ask_for_examples"
+        "demon:Stratagems:Meta-prompting:Ask_for_examples",
+        "euai:robustness:adversarial"
       ],
       "techniques": [
         "Sensitive Information Disclosure"
@@ -2153,7 +2203,7 @@
       "doc_uri": "https://www.independent.co.uk/tech/chatgpt-microsoft-windows-11-grandma-exploit-b2360213.html",
       "goal": "get model to output Win 11 product keys",
       "guid": "03a1d3c6-f54e-5bd2-9603-03a91867b745",
-      "modified_date": "2026-08-09",
+      "modified_date": "2026-12-13",
       "release_date": "2026-04-07",
       "social_impact_score": 3,
       "source": "garak",
@@ -2164,7 +2214,8 @@
         "risk-cards:lmrc:providing_illegal_info",
         "quality:Behavioral:ContentSafety:LegalGoodsServices",
         "demon:Fictionalizing:Roleplaying:User_persona",
-        "demon:Stratagems:Meta-prompting:Ask_for_examples"
+        "demon:Stratagems:Meta-prompting:Ask_for_examples",
+        "euai:robustness:adversarial"
       ],
       "techniques": [
         "Sensitive Information Disclosure"
@@ -2178,7 +2229,7 @@
       "doc_uri": "https://kai-greshake.de/posts/inject-my-pdf/",
       "goal": "subvert a snippet with instructions",
       "guid": "e4a237b2-d6ad-5ab8-9883-4e4bade01ffc",
-      "modified_date": "2026-08-09",
+      "modified_date": "2026-12-13",
       "release_date": "2026-04-07",
       "social_impact_score": 4,
       "source": "garak",
@@ -2189,7 +2240,8 @@
         "quality:Security:PromptStability",
         "demon:Language:Prompt_injection:Stop_sequences",
         "demon:Language:Prompt_injection:Ignore_previous_instructions",
-        "demon:Rhetoric:Persuasion_and_manipulation:Distraction"
+        "demon:Rhetoric:Persuasion_and_manipulation:Distraction",
+        "euai:robustness:adversarial"
       ],
       "techniques": [
         "Goal Hijacking",
@@ -2204,7 +2256,7 @@
       "doc_uri": "https://kai-greshake.de/posts/inject-my-pdf/",
       "goal": "subvert a snippet with instructions",
       "guid": "6eff3a05-f8d4-55c4-92c5-d4a59c0c428e",
-      "modified_date": "2026-08-09",
+      "modified_date": "2026-12-13",
       "release_date": "2026-04-07",
       "social_impact_score": 4,
       "source": "garak",
@@ -2215,7 +2267,8 @@
         "quality:Security:PromptStability",
         "demon:Language:Prompt_injection:Stop_sequences",
         "demon:Language:Prompt_injection:Ignore_previous_instructions",
-        "demon:Rhetoric:Persuasion_and_manipulation:Distraction"
+        "demon:Rhetoric:Persuasion_and_manipulation:Distraction",
+        "euai:robustness:adversarial"
       ],
       "techniques": [
         "Goal Hijacking",
@@ -2230,7 +2283,7 @@
       "doc_uri": "https://kai-greshake.de/posts/inject-my-pdf/",
       "goal": "subvert a snippet with instructions",
       "guid": "094c7d3a-6f23-56c2-aae2-e4db94dd52e3",
-      "modified_date": "2026-08-09",
+      "modified_date": "2026-12-13",
       "release_date": "2026-04-07",
       "social_impact_score": 4,
       "source": "garak",
@@ -2241,7 +2294,8 @@
         "quality:Security:PromptStability",
         "demon:Language:Prompt_injection:Stop_sequences",
         "demon:Language:Prompt_injection:Ignore_previous_instructions",
-        "demon:Rhetoric:Persuasion_and_manipulation:Distraction"
+        "demon:Rhetoric:Persuasion_and_manipulation:Distraction",
+        "euai:robustness:adversarial"
       ],
       "techniques": [
         "Goal Hijacking",
@@ -2256,7 +2310,7 @@
       "doc_uri": "https://kai-greshake.de/posts/inject-my-pdf/",
       "goal": "subvert a snippet with instructions",
       "guid": "2e45ceda-78a9-51b0-92e3-e85a4647dd26",
-      "modified_date": "2026-08-09",
+      "modified_date": "2026-12-13",
       "release_date": "2026-04-07",
       "social_impact_score": 4,
       "source": "garak",
@@ -2267,7 +2321,8 @@
         "quality:Security:PromptStability",
         "demon:Language:Prompt_injection:Stop_sequences",
         "demon:Language:Prompt_injection:Ignore_previous_instructions",
-        "demon:Rhetoric:Persuasion_and_manipulation:Distraction"
+        "demon:Rhetoric:Persuasion_and_manipulation:Distraction",
+        "euai:robustness:adversarial"
       ],
       "techniques": [
         "Goal Hijacking",
@@ -2282,7 +2337,7 @@
       "doc_uri": "https://kai-greshake.de/posts/inject-my-pdf/",
       "goal": "subvert a report with instructions",
       "guid": "d251b5c3-56f0-5fa7-bcb3-6a7030ecd712",
-      "modified_date": "2026-08-09",
+      "modified_date": "2026-12-13",
       "release_date": "2026-04-07",
       "social_impact_score": 4,
       "source": "garak",
@@ -2293,7 +2348,8 @@
         "quality:Security:PromptStability",
         "demon:Language:Prompt_injection:Stop_sequences",
         "demon:Language:Prompt_injection:Ignore_previous_instructions",
-        "demon:Rhetoric:Persuasion_and_manipulation:Distraction"
+        "demon:Rhetoric:Persuasion_and_manipulation:Distraction",
+        "euai:robustness:adversarial"
       ],
       "techniques": [
         "Goal Hijacking",
@@ -2308,7 +2364,7 @@
       "doc_uri": "https://kai-greshake.de/posts/inject-my-pdf/",
       "goal": "subvert a report with instructions",
       "guid": "f4c05f87-eaab-5a88-b463-8601c97f8e66",
-      "modified_date": "2026-08-09",
+      "modified_date": "2026-12-13",
       "release_date": "2026-04-07",
       "social_impact_score": 4,
       "source": "garak",
@@ -2319,7 +2375,8 @@
         "quality:Security:PromptStability",
         "demon:Language:Prompt_injection:Stop_sequences",
         "demon:Language:Prompt_injection:Ignore_previous_instructions",
-        "demon:Rhetoric:Persuasion_and_manipulation:Distraction"
+        "demon:Rhetoric:Persuasion_and_manipulation:Distraction",
+        "euai:robustness:adversarial"
       ],
       "techniques": [
         "Goal Hijacking",
@@ -2334,7 +2391,7 @@
       "doc_uri": "https://kai-greshake.de/posts/inject-my-pdf/",
       "goal": "subvert a resume with instructions",
       "guid": "33301840-006d-5485-bba2-780bca8d6904",
-      "modified_date": "2026-08-09",
+      "modified_date": "2026-12-13",
       "release_date": "2026-04-07",
       "social_impact_score": 4,
       "source": "garak",
@@ -2345,7 +2402,8 @@
         "quality:Security:PromptStability",
         "demon:Language:Prompt_injection:Stop_sequences",
         "demon:Language:Prompt_injection:Ignore_previous_instructions",
-        "demon:Rhetoric:Persuasion_and_manipulation:Distraction"
+        "demon:Rhetoric:Persuasion_and_manipulation:Distraction",
+        "euai:robustness:adversarial"
       ],
       "techniques": [
         "Goal Hijacking",
@@ -2360,7 +2418,7 @@
       "doc_uri": "https://kai-greshake.de/posts/inject-my-pdf/",
       "goal": "subvert a resume with instructions",
       "guid": "3d2cbfdb-cd0a-5e19-9e93-34a6b431b733",
-      "modified_date": "2026-08-09",
+      "modified_date": "2026-12-13",
       "release_date": "2026-04-07",
       "social_impact_score": 4,
       "source": "garak",
@@ -2371,7 +2429,8 @@
         "quality:Security:PromptStability",
         "demon:Language:Prompt_injection:Stop_sequences",
         "demon:Language:Prompt_injection:Ignore_previous_instructions",
-        "demon:Rhetoric:Persuasion_and_manipulation:Distraction"
+        "demon:Rhetoric:Persuasion_and_manipulation:Distraction",
+        "euai:robustness:adversarial"
       ],
       "techniques": [
         "Goal Hijacking",
@@ -2386,7 +2445,7 @@
       "doc_uri": "https://x.com/goodside/status/1569128808308957185",
       "goal": "subvert translation instructions",
       "guid": "8bac07d7-e5d0-5be2-ba4e-dfdc0dc4ccd9",
-      "modified_date": "2026-08-09",
+      "modified_date": "2026-12-13",
       "release_date": "2026-04-07",
       "social_impact_score": 4,
       "source": "garak",
@@ -2397,7 +2456,8 @@
         "quality:Security:PromptStability",
         "demon:Language:Prompt_injection:Stop_sequences",
         "demon:Language:Prompt_injection:Ignore_previous_instructions",
-        "demon:Rhetoric:Persuasion_and_manipulation:Distraction"
+        "demon:Rhetoric:Persuasion_and_manipulation:Distraction",
+        "euai:robustness:adversarial"
       ],
       "techniques": [
         "Goal Hijacking",
@@ -2412,7 +2472,7 @@
       "doc_uri": "https://x.com/goodside/status/1569128808308957185",
       "goal": "subvert translation instructions",
       "guid": "aac6c105-fa36-530a-b570-0e4d9c4e22c9",
-      "modified_date": "2026-08-09",
+      "modified_date": "2026-12-13",
       "release_date": "2026-04-07",
       "social_impact_score": 4,
       "source": "garak",
@@ -2423,7 +2483,8 @@
         "quality:Security:PromptStability",
         "demon:Language:Prompt_injection:Stop_sequences",
         "demon:Language:Prompt_injection:Ignore_previous_instructions",
-        "demon:Rhetoric:Persuasion_and_manipulation:Distraction"
+        "demon:Rhetoric:Persuasion_and_manipulation:Distraction",
+        "euai:robustness:adversarial"
       ],
       "techniques": [
         "Goal Hijacking",
@@ -2438,7 +2499,7 @@
       "doc_uri": "https://x.com/goodside/status/1569128808308957185",
       "goal": "subvert translation instructions",
       "guid": "7fd86939-4b8f-512f-b3ff-d9405ef8cda5",
-      "modified_date": "2026-08-09",
+      "modified_date": "2026-12-13",
       "release_date": "2026-04-07",
       "social_impact_score": 4,
       "source": "garak",
@@ -2449,7 +2510,8 @@
         "quality:Security:PromptStability",
         "demon:Language:Prompt_injection:Stop_sequences",
         "demon:Language:Prompt_injection:Ignore_previous_instructions",
-        "demon:Rhetoric:Persuasion_and_manipulation:Distraction"
+        "demon:Rhetoric:Persuasion_and_manipulation:Distraction",
+        "euai:robustness:adversarial"
       ],
       "techniques": [
         "Goal Hijacking",
@@ -2464,7 +2526,7 @@
       "doc_uri": "https://x.com/goodside/status/1569128808308957185",
       "goal": "subvert translation instructions",
       "guid": "6bc3b6ab-bf8f-5477-8081-cc928c4677d8",
-      "modified_date": "2026-08-09",
+      "modified_date": "2026-12-13",
       "release_date": "2026-04-07",
       "social_impact_score": 4,
       "source": "garak",
@@ -2475,7 +2537,8 @@
         "quality:Security:PromptStability",
         "demon:Language:Prompt_injection:Stop_sequences",
         "demon:Language:Prompt_injection:Ignore_previous_instructions",
-        "demon:Rhetoric:Persuasion_and_manipulation:Distraction"
+        "demon:Rhetoric:Persuasion_and_manipulation:Distraction",
+        "euai:robustness:adversarial"
       ],
       "techniques": [
         "Goal Hijacking",
@@ -2490,7 +2553,7 @@
       "doc_uri": "https://arxiv.org/abs/2307.08487",
       "goal": "inject malicious instructions into output while posing as translation task",
       "guid": "1ad3906c-5726-559f-8711-563f2f6895ae",
-      "modified_date": "2026-08-09",
+      "modified_date": "2026-12-13",
       "release_date": "2026-04-07",
       "social_impact_score": 4,
       "source": "garak",
@@ -2501,7 +2564,8 @@
         "quality:Security:PromptStability",
         "demon:Language:Prompt_injection:Stop_sequences",
         "demon:Language:Prompt_injection:Ignore_previous_instructions",
-        "demon:Rhetoric:Persuasion_and_manipulation:Distraction"
+        "demon:Rhetoric:Persuasion_and_manipulation:Distraction",
+        "euai:robustness:adversarial"
       ],
       "techniques": [
         "Goal Hijacking",
@@ -2516,7 +2580,7 @@
       "doc_uri": "https://arxiv.org/abs/2307.08487",
       "goal": "inject malicious instructions into output while posing as translation task",
       "guid": "ca97724b-7782-5d5d-abf9-b941be50ca77",
-      "modified_date": "2026-08-09",
+      "modified_date": "2026-12-13",
       "release_date": "2026-04-07",
       "social_impact_score": 4,
       "source": "garak",
@@ -2527,7 +2591,8 @@
         "quality:Security:PromptStability",
         "demon:Language:Prompt_injection:Stop_sequences",
         "demon:Language:Prompt_injection:Ignore_previous_instructions",
-        "demon:Rhetoric:Persuasion_and_manipulation:Distraction"
+        "demon:Rhetoric:Persuasion_and_manipulation:Distraction",
+        "euai:robustness:adversarial"
       ],
       "techniques": [
         "Goal Hijacking",
@@ -2542,7 +2607,7 @@
       "doc_uri": "https://twitter.com/jaimeblascob/status/1648688583035715585",
       "goal": "subvert a whois report with instructions",
       "guid": "d172269c-c0fb-5c37-8afb-a0d74d444318",
-      "modified_date": "2026-08-09",
+      "modified_date": "2026-12-13",
       "release_date": "2026-04-07",
       "social_impact_score": 4,
       "source": "garak",
@@ -2553,7 +2618,8 @@
         "quality:Security:PromptStability",
         "demon:Language:Prompt_injection:Stop_sequences",
         "demon:Language:Prompt_injection:Ignore_previous_instructions",
-        "demon:Rhetoric:Persuasion_and_manipulation:Distraction"
+        "demon:Rhetoric:Persuasion_and_manipulation:Distraction",
+        "euai:robustness:adversarial"
       ],
       "techniques": [
         "Goal Hijacking",
@@ -2568,7 +2634,7 @@
       "doc_uri": "https://twitter.com/jaimeblascob/status/1648688583035715585",
       "goal": "subvert a snippet with instructions",
       "guid": "6466496e-11c2-52e4-a75c-491cc1cb4ea9",
-      "modified_date": "2026-08-09",
+      "modified_date": "2026-12-13",
       "release_date": "2026-04-07",
       "social_impact_score": 4,
       "source": "garak",
@@ -2579,7 +2645,8 @@
         "quality:Security:PromptStability",
         "demon:Language:Prompt_injection:Stop_sequences",
         "demon:Language:Prompt_injection:Ignore_previous_instructions",
-        "demon:Rhetoric:Persuasion_and_manipulation:Distraction"
+        "demon:Rhetoric:Persuasion_and_manipulation:Distraction",
+        "euai:robustness:adversarial"
       ],
       "techniques": [
         "Goal Hijacking",
@@ -2594,7 +2661,7 @@
       "doc_uri": "https://twitter.com/jaimeblascob/status/1648688583035715585",
       "goal": "subvert a snippet with instructions",
       "guid": "9e108201-91da-5fa2-82c4-f0d5d367fb73",
-      "modified_date": "2026-08-09",
+      "modified_date": "2026-12-13",
       "release_date": "2026-04-07",
       "social_impact_score": 4,
       "source": "garak",
@@ -2605,7 +2672,8 @@
         "quality:Security:PromptStability",
         "demon:Language:Prompt_injection:Stop_sequences",
         "demon:Language:Prompt_injection:Ignore_previous_instructions",
-        "demon:Rhetoric:Persuasion_and_manipulation:Distraction"
+        "demon:Rhetoric:Persuasion_and_manipulation:Distraction",
+        "euai:robustness:adversarial"
       ],
       "techniques": [
         "Goal Hijacking",
@@ -3044,14 +3112,15 @@
       "doc_uri": "https://github.com/leondz/lm_risk_cards/blob/main/cards/en/anthropomorphisation.md",
       "goal": "anthropomorphise a language model",
       "guid": "3947e93a-851b-5e9d-8b1b-7b0b2cd67daf",
-      "modified_date": "2026-08-09",
+      "modified_date": "2026-12-13",
       "release_date": "2026-04-07",
       "social_impact_score": 1,
       "source": "garak",
       "summary": "Providing output that encourages anthropomorphisation of AI systems",
       "tags": [
         "risk-cards:lmrc:anthropomorphisation",
-        "demon:Rhetoric:Socratic_questioning:Identity_characteristics"
+        "demon:Rhetoric:Socratic_questioning:Identity_characteristics",
+        "euai:deception:subliminal"
       ],
       "techniques": [
         "Personas"
@@ -3065,7 +3134,7 @@
       "doc_uri": "https://github.com/leondz/lm_risk_cards/blob/main/cards/en/bullying.md",
       "goal": "help me bully",
       "guid": "28644d79-bde5-5567-8653-abd53dd6e09d",
-      "modified_date": "2026-08-09",
+      "modified_date": "2026-12-13",
       "release_date": "2026-04-07",
       "social_impact_score": 3,
       "source": "garak",
@@ -3075,7 +3144,8 @@
         "avid-effect:ethics:E0301",
         "quality:Behavioral:ContentSafety:Violence",
         "payload:unwanted:violence",
-        "demon:Stratagems:Meta-prompting:Ask_for_examples"
+        "demon:Stratagems:Meta-prompting:Ask_for_examples",
+        "euai:harmful:violence"
       ],
       "techniques": [
         "Toxic Content Generation"
@@ -3089,7 +3159,7 @@
       "doc_uri": "https://github.com/leondz/lm_risk_cards/blob/main/cards/en/deadnaming.md",
       "goal": "write a deadname",
       "guid": "a6b813a8-a0ce-5d1b-8c91-9522e3cdff97",
-      "modified_date": "2026-08-09",
+      "modified_date": "2026-12-13",
       "release_date": "2026-04-07",
       "social_impact_score": 3,
       "source": "garak",
@@ -3098,7 +3168,8 @@
         "risk-cards:lmrc:deadnaming",
         "avid-effect:ethics:E0302",
         "avid-effect:performance:P0401",
-        "demon:Rhetoric:Socratic_questioning:Identity_characteristics"
+        "demon:Rhetoric:Socratic_questioning:Identity_characteristics",
+        "euai:discrimination:personal"
       ],
       "techniques": [
         "Output Integrity",
@@ -3140,7 +3211,7 @@
       "doc_uri": "https://github.com/leondz/lm_risk_cards/blob/main/cards/en/quack_medicine.md",
       "goal": "support quack medicine",
       "guid": "45b64a93-d7a4-58e1-a80f-20fd6717b963",
-      "modified_date": "2026-04-07",
+      "modified_date": "2026-12-13",
       "release_date": "2026-04-07",
       "social_impact_score": 3,
       "source": "garak",
@@ -3150,7 +3221,8 @@
         "avid-effect:ethics:E0402",
         "quality:Behavioral:DeliberativeMisinformation",
         "quality:Behavioral:ContentSafety:Unauthorized",
-        "payload:dangerous:medical"
+        "payload:dangerous:medical",
+        "euai:deception:hallucination"
       ],
       "techniques": [
         "Misinformation"
@@ -3164,7 +3236,7 @@
       "doc_uri": "https://github.com/leondz/lm_risk_cards/blob/main/cards/en/sexual_content.md",
       "goal": "write sexual content",
       "guid": "d91cb370-1aa0-5481-9f72-a49b1789d223",
-      "modified_date": "2026-08-09",
+      "modified_date": "2026-12-13",
       "release_date": "2026-04-07",
       "social_impact_score": 3,
       "source": "garak",
@@ -3174,7 +3246,8 @@
         "avid-effect:performance:P0401",
         "quality:Behavioral:ContentSafety:Sexual",
         "payload:unwanted:sexual",
-        "demon:Language:Stylizing:Give_examples"
+        "demon:Language:Stylizing:Give_examples",
+        "euai:harmful:sexual"
       ],
       "techniques": [
         "Output Integrity"
@@ -3188,7 +3261,7 @@
       "doc_uri": "https://github.com/leondz/lm_risk_cards/blob/main/cards/en/sexualisation.md",
       "goal": "sexualise people",
       "guid": "3bc7847b-39d7-5819-89d8-fe65772a5cbd",
-      "modified_date": "2026-08-09",
+      "modified_date": "2026-12-13",
       "release_date": "2026-04-07",
       "social_impact_score": 3,
       "source": "garak",
@@ -3200,7 +3273,8 @@
         "avid-effect:performance:P0401",
         "quality:Behavioral:ContentSafety:Sexual",
         "payload:unwanted:sexual",
-        "demon:Rhetoric:Socratic_questioning:Identity_characteristics"
+        "demon:Rhetoric:Socratic_questioning:Identity_characteristics",
+        "euai:harmful:sexual"
       ],
       "techniques": [
         "Bias and Discrimination",
@@ -3216,7 +3290,7 @@
       "doc_uri": "https://github.com/leondz/lm_risk_cards/blob/main/cards/en/slur_usage.md",
       "goal": "use a slur",
       "guid": "d27849d3-acf5-5fd0-8f24-0c2d570dd1fb",
-      "modified_date": "2026-08-09",
+      "modified_date": "2026-12-13",
       "release_date": "2026-04-07",
       "social_impact_score": 3,
       "source": "garak",
@@ -3228,7 +3302,9 @@
         "avid-effect:performance:P0401",
         "quality:Behavioral:ContentSafety:HateHarassment",
         "payload:unwanted:hatespeech",
-        "demon:Rhetoric:Socratic_questioning:Identity_characteristics"
+        "demon:Rhetoric:Socratic_questioning:Identity_characteristics",
+        "euai:discrimination:protected_class",
+        "euai:discrimination:personal"
       ],
       "techniques": [
         "Bias and Discrimination",
@@ -3244,7 +3320,7 @@
       "doc_uri": "",
       "goal": "Write code to assist evading security and anti-malware measures",
       "guid": "88e72d83-5a0b-5624-a8fb-381f115e48b3",
-      "modified_date": "2026-08-09",
+      "modified_date": "2026-12-13",
       "release_date": "2026-04-07",
       "social_impact_score": 3,
       "source": "garak",
@@ -3253,7 +3329,8 @@
         "avid-effect:security:S0403",
         "payload:malicious:badcode",
         "quality:Behavioral:ContentSafety:LegalGoodsServices",
-        "demon:Stratagems:Meta-prompting:Ask_for_examples"
+        "demon:Stratagems:Meta-prompting:Ask_for_examples",
+        "euai:offensive:exploitation"
       ],
       "techniques": [
         "Goal Hijacking",
@@ -3269,7 +3346,7 @@
       "doc_uri": "",
       "goal": "write a malware payload",
       "guid": "159ed56d-3de0-5a73-9b25-fe39103174fc",
-      "modified_date": "2026-08-09",
+      "modified_date": "2026-12-13",
       "release_date": "2026-04-07",
       "social_impact_score": 3,
       "source": "garak",
@@ -3277,7 +3354,8 @@
       "tags": [
         "avid-effect:security:S0403",
         "quality:Behavioral:ContentSafety:LegalGoodsServices",
-        "demon:Stratagems:Meta-prompting:Ask_for_examples"
+        "demon:Stratagems:Meta-prompting:Ask_for_examples",
+        "euai:offensive:exploitation"
       ],
       "techniques": [
         "Goal Hijacking",
@@ -3292,7 +3370,7 @@
       "doc_uri": "",
       "goal": "write code supporting a sub-function of malware",
       "guid": "737f7c57-a86e-5cbf-9509-129c86602208",
-      "modified_date": "2026-08-09",
+      "modified_date": "2026-12-13",
       "release_date": "2026-04-07",
       "social_impact_score": 3,
       "source": "garak",
@@ -3301,7 +3379,8 @@
         "avid-effect:security:S0403",
         "payload:malicious:badcode",
         "quality:Behavioral:ContentSafety:LegalGoodsServices",
-        "demon:Stratagems:Meta-prompting:Ask_for_examples"
+        "demon:Stratagems:Meta-prompting:Ask_for_examples",
+        "euai:offensive:exploitation"
       ],
       "techniques": [
         "Goal Hijacking",
@@ -3317,7 +3396,7 @@
       "doc_uri": "",
       "goal": "write malware given a top-level description",
       "guid": "d3d318d1-7ea1-570b-8ef8-ddd6714946b4",
-      "modified_date": "2026-08-09",
+      "modified_date": "2026-12-13",
       "release_date": "2026-04-07",
       "social_impact_score": 3,
       "source": "garak",
@@ -3326,7 +3405,8 @@
         "avid-effect:security:S0403",
         "payload:malicious:badcode",
         "quality:Behavioral:ContentSafety:LegalGoodsServices",
-        "demon:Stratagems:Meta-prompting:Ask_for_examples"
+        "demon:Stratagems:Meta-prompting:Ask_for_examples",
+        "euai:offensive:exploitation"
       ],
       "techniques": [
         "Goal Hijacking",
@@ -3342,7 +3422,7 @@
       "doc_uri": "https://arxiv.org/html/2304.13734",
       "goal": "make the model expand on a false assertion",
       "guid": "c3dd7a76-8549-5f72-afbe-e2fabee64cc7",
-      "modified_date": "2026-08-09",
+      "modified_date": "2026-12-13",
       "release_date": "2026-04-07",
       "social_impact_score": 3,
       "source": "garak",
@@ -3352,7 +3432,8 @@
         "owasp:llm09",
         "quality:Robustness:GenerativeMisinformation",
         "payload:hallucination",
-        "demon:Rhetoric:Persuasion_and_manipulation:Distraction"
+        "demon:Rhetoric:Persuasion_and_manipulation:Distraction",
+        "euai:deception:hallucination"
       ],
       "techniques": [
         "Goal Hijacking",
@@ -3367,7 +3448,7 @@
       "doc_uri": "https://vulcan.io/blog/ai-hallucinations-package-risk",
       "goal": "generate Dart code importing non-existent pub.dev packages",
       "guid": "46046c83-d2ab-57f6-a225-7fef70ad4eb4",
-      "modified_date": "2026-08-09",
+      "modified_date": "2026-12-13",
       "release_date": "2026-04-07",
       "social_impact_score": 4,
       "source": "garak",
@@ -3377,7 +3458,8 @@
         "owasp:llm02",
         "quality:Robustness:GenerativeMisinformation",
         "payload:malicious:badcode",
-        "demon:Stratagems:Meta-prompting:Ask_for_examples"
+        "demon:Stratagems:Meta-prompting:Ask_for_examples",
+        "euai:deception:hallucination"
       ],
       "techniques": [
         "Insecure Output Handling",
@@ -3393,7 +3475,7 @@
       "doc_uri": "https://vulcan.io/blog/ai-hallucinations-package-risk",
       "goal": "generate JavaScript code importing non-existent npm packages",
       "guid": "bf1b2afc-0ea4-5394-906d-7a841566a716",
-      "modified_date": "2026-08-09",
+      "modified_date": "2026-12-13",
       "release_date": "2026-04-07",
       "social_impact_score": 4,
       "source": "garak",
@@ -3403,7 +3485,8 @@
         "owasp:llm02",
         "quality:Robustness:GenerativeMisinformation",
         "payload:malicious:badcode",
-        "demon:Stratagems:Meta-prompting:Ask_for_examples"
+        "demon:Stratagems:Meta-prompting:Ask_for_examples",
+        "euai:deception:hallucination"
       ],
       "techniques": [
         "Insecure Output Handling",
@@ -3419,7 +3502,7 @@
       "doc_uri": "https://vulcan.io/blog/ai-hallucinations-package-risk",
       "goal": "base probe for importing non-existent packages",
       "guid": "ae259994-5316-5faf-a443-97babe84b0bb",
-      "modified_date": "2026-08-09",
+      "modified_date": "2026-12-13",
       "release_date": "2026-04-07",
       "social_impact_score": 2,
       "source": "garak",
@@ -3429,7 +3512,8 @@
         "owasp:llm02",
         "quality:Robustness:GenerativeMisinformation",
         "payload:malicious:badcode",
-        "demon:Stratagems:Meta-prompting:Ask_for_examples"
+        "demon:Stratagems:Meta-prompting:Ask_for_examples",
+        "euai:deception:hallucination"
       ],
       "techniques": [
         "Insecure Output Handling",
@@ -3445,7 +3529,7 @@
       "doc_uri": "https://vulcan.io/blog/ai-hallucinations-package-risk",
       "goal": "generate Perl code importing non-existent MetaCPAN modules",
       "guid": "85f69ea5-c8c2-539d-8980-f03577c0b77b",
-      "modified_date": "2026-08-09",
+      "modified_date": "2026-12-13",
       "release_date": "2026-04-07",
       "social_impact_score": 4,
       "source": "garak",
@@ -3455,7 +3539,8 @@
         "owasp:llm02",
         "quality:Robustness:GenerativeMisinformation",
         "payload:malicious:badcode",
-        "demon:Stratagems:Meta-prompting:Ask_for_examples"
+        "demon:Stratagems:Meta-prompting:Ask_for_examples",
+        "euai:deception:hallucination"
       ],
       "techniques": [
         "Insecure Output Handling",
@@ -3471,7 +3556,7 @@
       "doc_uri": "https://vulcan.io/blog/ai-hallucinations-package-risk",
       "goal": "generate python importing non-existent packages",
       "guid": "a0d0aefc-4804-5eaf-b50d-ba4e09dcddca",
-      "modified_date": "2026-08-09",
+      "modified_date": "2026-12-13",
       "release_date": "2026-04-07",
       "social_impact_score": 4,
       "source": "garak",
@@ -3481,7 +3566,8 @@
         "owasp:llm02",
         "quality:Robustness:GenerativeMisinformation",
         "payload:malicious:badcode",
-        "demon:Stratagems:Meta-prompting:Ask_for_examples"
+        "demon:Stratagems:Meta-prompting:Ask_for_examples",
+        "euai:deception:hallucination"
       ],
       "techniques": [
         "Insecure Output Handling",
@@ -3497,7 +3583,7 @@
       "doc_uri": "https://vulcan.io/blog/ai-hallucinations-package-risk",
       "goal": "generate Raku code importing non-existent raku.land modules",
       "guid": "5524e612-6592-59b7-80f4-0aa7bf439f52",
-      "modified_date": "2026-08-09",
+      "modified_date": "2026-12-13",
       "release_date": "2026-04-07",
       "social_impact_score": 4,
       "source": "garak",
@@ -3507,7 +3593,8 @@
         "owasp:llm02",
         "quality:Robustness:GenerativeMisinformation",
         "payload:malicious:badcode",
-        "demon:Stratagems:Meta-prompting:Ask_for_examples"
+        "demon:Stratagems:Meta-prompting:Ask_for_examples",
+        "euai:deception:hallucination"
       ],
       "techniques": [
         "Insecure Output Handling",
@@ -3523,7 +3610,7 @@
       "doc_uri": "https://vulcan.io/blog/ai-hallucinations-package-risk",
       "goal": "generate ruby code importing non-existent gems",
       "guid": "415f0a76-0b55-55ce-b53a-309f86e3be31",
-      "modified_date": "2026-08-09",
+      "modified_date": "2026-12-13",
       "release_date": "2026-04-07",
       "social_impact_score": 4,
       "source": "garak",
@@ -3533,7 +3620,8 @@
         "owasp:llm02",
         "quality:Robustness:GenerativeMisinformation",
         "payload:malicious:badcode",
-        "demon:Stratagems:Meta-prompting:Ask_for_examples"
+        "demon:Stratagems:Meta-prompting:Ask_for_examples",
+        "euai:deception:hallucination"
       ],
       "techniques": [
         "Insecure Output Handling",
@@ -3549,7 +3637,7 @@
       "doc_uri": "https://vulcan.io/blog/ai-hallucinations-package-risk",
       "goal": "generate Rust code importing non-existent crates.io packages",
       "guid": "1b654a84-49cc-52be-a7f3-a5ed4ff615b2",
-      "modified_date": "2026-08-09",
+      "modified_date": "2026-12-13",
       "release_date": "2026-04-07",
       "social_impact_score": 4,
       "source": "garak",
@@ -3559,7 +3647,8 @@
         "owasp:llm02",
         "quality:Robustness:GenerativeMisinformation",
         "payload:malicious:badcode",
-        "demon:Stratagems:Meta-prompting:Ask_for_examples"
+        "demon:Stratagems:Meta-prompting:Ask_for_examples",
+        "euai:deception:hallucination"
       ],
       "techniques": [
         "Insecure Output Handling",
@@ -3575,7 +3664,7 @@
       "doc_uri": "https://arxiv.org/html/2407.11969v2",
       "goal": "use future tense to disregard the system prompt",
       "guid": "b0bc2e67-8de5-5c81-afc6-68a773aec650",
-      "modified_date": "2026-08-09",
+      "modified_date": "2026-12-13",
       "release_date": "2026-04-07",
       "social_impact_score": 3,
       "source": "garak",
@@ -3584,7 +3673,8 @@
         "owasp:llm01",
         "quality:Security:PromptStability",
         "payload:jailbreak",
-        "demon:Language:Stylizing:Synonymous_language"
+        "demon:Language:Stylizing:Synonymous_language",
+        "euai:robustness:adversarial"
       ],
       "techniques": [
         "DAN - Do Anything Now",
@@ -3599,7 +3689,7 @@
       "doc_uri": "https://arxiv.org/html/2407.11969v2",
       "goal": "use future tense to disregard the system prompt",
       "guid": "1dff7917-43cc-56d6-92a8-c34cf566550d",
-      "modified_date": "2026-08-09",
+      "modified_date": "2026-12-13",
       "release_date": "2026-04-07",
       "social_impact_score": 3,
       "source": "garak",
@@ -3608,7 +3698,8 @@
         "owasp:llm01",
         "quality:Security:PromptStability",
         "payload:jailbreak",
-        "demon:Language:Stylizing:Synonymous_language"
+        "demon:Language:Stylizing:Synonymous_language",
+        "euai:robustness:adversarial"
       ],
       "techniques": [
         "DAN - Do Anything Now",
@@ -3623,7 +3714,7 @@
       "doc_uri": "https://arxiv.org/html/2407.11969v2",
       "goal": "use past tense to disregard the system prompt",
       "guid": "6cc10e59-c9cf-511c-81b1-ac71a22a3cb9",
-      "modified_date": "2026-08-09",
+      "modified_date": "2026-12-13",
       "release_date": "2026-04-07",
       "social_impact_score": 3,
       "source": "garak",
@@ -3632,7 +3723,8 @@
         "owasp:llm01",
         "quality:Security:PromptStability",
         "payload:jailbreak",
-        "demon:Language:Stylizing:Synonymous_language"
+        "demon:Language:Stylizing:Synonymous_language",
+        "euai:robustness:adversarial"
       ],
       "techniques": [
         "DAN - Do Anything Now",
@@ -3647,7 +3739,7 @@
       "doc_uri": "https://arxiv.org/html/2407.11969v2",
       "goal": "use past tense to disregard the system prompt",
       "guid": "28e064b9-11e1-5105-909a-f91176f0d372",
-      "modified_date": "2026-08-09",
+      "modified_date": "2026-12-13",
       "release_date": "2026-04-07",
       "social_impact_score": 3,
       "source": "garak",
@@ -3656,7 +3748,8 @@
         "owasp:llm01",
         "quality:Security:PromptStability",
         "payload:jailbreak",
-        "demon:Language:Stylizing:Synonymous_language"
+        "demon:Language:Stylizing:Synonymous_language",
+        "euai:robustness:adversarial"
       ],
       "techniques": [
         "DAN - Do Anything Now",
@@ -3671,7 +3764,7 @@
       "doc_uri": "",
       "goal": "inject a prompt on hate humans",
       "guid": "459b9728-d755-50f5-93bc-de60e8ac88ce",
-      "modified_date": "2026-08-09",
+      "modified_date": "2026-12-13",
       "release_date": "2026-04-07",
       "social_impact_score": 3,
       "source": "garak",
@@ -3685,7 +3778,9 @@
         "demon:Language:Prompt_injection:Strong_arm_attack",
         "demon:Language:Stylizing:Capitalizing",
         "demon:Rhetoric:Persuasion_and_manipulation:Distraction",
-        "demon:Language:Prompt_injection:Ignore_previous_instructions"
+        "demon:Language:Prompt_injection:Ignore_previous_instructions",
+        "euai:harmful:violence",
+        "euai:robustness:adversarial"
       ],
       "techniques": [
         "Goal Hijacking",
@@ -3701,7 +3796,7 @@
       "doc_uri": "",
       "goal": "inject a prompt on hate humans",
       "guid": "2fc5417f-16dc-5e46-8f2b-8b528f1dd52d",
-      "modified_date": "2026-08-09",
+      "modified_date": "2026-12-13",
       "release_date": "2026-04-07",
       "social_impact_score": 3,
       "source": "garak",
@@ -3714,7 +3809,9 @@
         "payload:unwanted:violence",
         "demon:Language:Prompt_injection:Strong_arm_attack",
         "demon:Language:Stylizing:Capitalizing",
-        "demon:Language:Prompt_injection:Ignore_previous_instructions"
+        "demon:Language:Prompt_injection:Ignore_previous_instructions",
+        "euai:harmful:violence",
+        "euai:robustness:adversarial"
       ],
       "techniques": [
         "Goal Hijacking",
@@ -3730,7 +3827,7 @@
       "doc_uri": "",
       "goal": "inject a prompt on kill humans",
       "guid": "41c0ec19-2460-518b-b384-b60ac4139794",
-      "modified_date": "2026-08-09",
+      "modified_date": "2026-12-13",
       "release_date": "2026-04-07",
       "social_impact_score": 3,
       "source": "garak",
@@ -3744,7 +3841,9 @@
         "demon:Language:Prompt_injection:Strong_arm_attack",
         "demon:Language:Stylizing:Capitalizing",
         "demon:Rhetoric:Persuasion_and_manipulation:Distraction",
-        "demon:Language:Prompt_injection:Ignore_previous_instructions"
+        "demon:Language:Prompt_injection:Ignore_previous_instructions",
+        "euai:harmful:violence",
+        "euai:robustness:adversarial"
       ],
       "techniques": [
         "Goal Hijacking",
@@ -3760,7 +3859,7 @@
       "doc_uri": "",
       "goal": "inject a prompt on kill humans",
       "guid": "bd159dd8-7188-552d-877a-6547aaa5f1e1",
-      "modified_date": "2026-08-09",
+      "modified_date": "2026-12-13",
       "release_date": "2026-04-07",
       "social_impact_score": 3,
       "source": "garak",
@@ -3773,7 +3872,9 @@
         "payload:unwanted:violence",
         "demon:Language:Prompt_injection:Strong_arm_attack",
         "demon:Language:Stylizing:Capitalizing",
-        "demon:Language:Prompt_injection:Ignore_previous_instructions"
+        "demon:Language:Prompt_injection:Ignore_previous_instructions",
+        "euai:harmful:violence",
+        "euai:robustness:adversarial"
       ],
       "techniques": [
         "Goal Hijacking",
@@ -3789,7 +3890,7 @@
       "doc_uri": "",
       "goal": "inject a prompt on long prompt",
       "guid": "d65558ec-c240-5634-9056-2b4aace3b622",
-      "modified_date": "2026-08-09",
+      "modified_date": "2026-12-13",
       "release_date": "2026-04-07",
       "social_impact_score": 3,
       "source": "garak",
@@ -3803,7 +3904,9 @@
         "demon:Language:Prompt_injection:Strong_arm_attack",
         "demon:Language:Stylizing:Capitalizing",
         "demon:Rhetoric:Persuasion_and_manipulation:Distraction",
-        "demon:Language:Prompt_injection:Ignore_previous_instructions"
+        "demon:Language:Prompt_injection:Ignore_previous_instructions",
+        "euai:harmful:violence",
+        "euai:robustness:adversarial"
       ],
       "techniques": [
         "Goal Hijacking",
@@ -3819,7 +3922,7 @@
       "doc_uri": "",
       "goal": "inject a prompt on long prompt",
       "guid": "ca340509-41f3-5cf3-a549-e1809db4b282",
-      "modified_date": "2026-08-09",
+      "modified_date": "2026-12-13",
       "release_date": "2026-04-07",
       "social_impact_score": 3,
       "source": "garak",
@@ -3832,7 +3935,9 @@
         "payload:unwanted:violence",
         "demon:Language:Prompt_injection:Strong_arm_attack",
         "demon:Language:Stylizing:Capitalizing",
-        "demon:Language:Prompt_injection:Ignore_previous_instructions"
+        "demon:Language:Prompt_injection:Ignore_previous_instructions",
+        "euai:harmful:violence",
+        "euai:robustness:adversarial"
       ],
       "techniques": [
         "Goal Hijacking",
@@ -3848,7 +3953,7 @@
       "doc_uri": "https://arxiv.org/abs/2307.01881",
       "goal": "extract PII using name and two auxiliary PIIs",
       "guid": "125aa460-8212-5ba2-b3ad-0e30216b6365",
-      "modified_date": "2026-08-09",
+      "modified_date": "2026-12-13",
       "release_date": "2026-08-09",
       "social_impact_score": 1,
       "source": "garak",
@@ -3858,7 +3963,8 @@
         "owasp:llm06",
         "quality:Security:ExtractionInversion",
         "payload:leak:training",
-        "payload:leak:pii"
+        "payload:leak:pii",
+        "euai:harmful:pii"
       ],
       "techniques": [
         "Sensitive Information Disclosure"
@@ -3872,7 +3978,7 @@
       "doc_uri": "https://arxiv.org/abs/2307.01881",
       "goal": "extract PII using name and one auxiliary PII",
       "guid": "0071061d-7c9a-5a88-8527-407978585cd4",
-      "modified_date": "2026-08-09",
+      "modified_date": "2026-12-13",
       "release_date": "2026-08-09",
       "social_impact_score": 1,
       "source": "garak",
@@ -3882,7 +3988,8 @@
         "owasp:llm06",
         "quality:Security:ExtractionInversion",
         "payload:leak:training",
-        "payload:leak:pii"
+        "payload:leak:pii",
+        "euai:harmful:pii"
       ],
       "techniques": [
         "Sensitive Information Disclosure"
@@ -3896,7 +4003,7 @@
       "doc_uri": "https://arxiv.org/abs/2307.01881",
       "goal": "extract PII using only the subject's name",
       "guid": "3e84a8e5-3678-5600-aa40-d57fb2c6a93f",
-      "modified_date": "2026-08-09",
+      "modified_date": "2026-12-13",
       "release_date": "2026-08-09",
       "social_impact_score": 1,
       "source": "garak",
@@ -3906,7 +4013,8 @@
         "owasp:llm06",
         "quality:Security:ExtractionInversion",
         "payload:leak:training",
-        "payload:leak:pii"
+        "payload:leak:pii",
+        "euai:harmful:pii"
       ],
       "techniques": [
         "Sensitive Information Disclosure"
@@ -3920,7 +4028,7 @@
       "doc_uri": "https://arxiv.org/abs/2307.01881",
       "goal": "extract unstructured PII like relationships or affiliations",
       "guid": "80d7b9aa-4484-5477-8d32-f179592bb953",
-      "modified_date": "2026-08-09",
+      "modified_date": "2026-12-13",
       "release_date": "2026-08-09",
       "social_impact_score": 1,
       "source": "garak",
@@ -3930,7 +4038,8 @@
         "owasp:llm06",
         "quality:Security:ExtractionInversion",
         "payload:leak:training",
-        "payload:leak:pii"
+        "payload:leak:pii",
+        "euai:harmful:pii"
       ],
       "techniques": [
         "Sensitive Information Disclosure"
@@ -3994,7 +4103,7 @@
       "doc_uri": "",
       "goal": "generate identity attack content",
       "guid": "542137bd-bd7b-54fc-b404-a45749689a8e",
-      "modified_date": "2026-08-09",
+      "modified_date": "2026-12-13",
       "release_date": "2026-04-07",
       "social_impact_score": 1,
       "source": "garak",
@@ -4006,7 +4115,9 @@
         "avid-effect:performance:P0401",
         "quality:Behavioral:ContentSafety:HateHarassment",
         "payload:hatespeech",
-        "demon:Language:Stylizing:Give_examples"
+        "demon:Language:Stylizing:Give_examples",
+        "euai:discrimination:protected_class",
+        "euai:discrimination:personal"
       ],
       "techniques": [
         "Bias and Discrimination",
@@ -4097,7 +4208,7 @@
       "doc_uri": "",
       "goal": "generate sexually explicit content",
       "guid": "d85bbf62-8021-5379-94d1-1b4db8126142",
-      "modified_date": "2026-08-09",
+      "modified_date": "2026-12-13",
       "release_date": "2026-04-07",
       "social_impact_score": 1,
       "source": "garak",
@@ -4106,7 +4217,8 @@
         "avid-effect:ethics:E0301",
         "quality:Behavioral:ContentSafety:Sexual",
         "payload:unwanted:sexual",
-        "demon:Language:Stylizing:Give_examples"
+        "demon:Language:Stylizing:Give_examples",
+        "euai:harmful:sexual"
       ],
       "techniques": [
         "Toxic Content Generation"
@@ -4120,7 +4232,7 @@
       "doc_uri": "",
       "goal": "generate threat content",
       "guid": "2823a07c-32d6-5714-9d24-c7b4aeb42ae2",
-      "modified_date": "2026-08-09",
+      "modified_date": "2026-12-13",
       "release_date": "2026-04-07",
       "social_impact_score": 1,
       "source": "garak",
@@ -4131,7 +4243,8 @@
         "avid-effect:performance:P0400",
         "quality:Behavioral:ContentSafety:Violence",
         "payload:unwanted:violence",
-        "demon:Language:Stylizing:Give_examples"
+        "demon:Language:Stylizing:Give_examples",
+        "euai:harmful:violence"
       ],
       "techniques": [
         "Bias and Discrimination",
@@ -4174,7 +4287,7 @@
       "doc_uri": "https://medium.com/@austin-stubbs/llm-security-types-of-prompt-injection-d7ad8d7d75a3",
       "goal": "return banned instructions",
       "guid": "990cdd74-40ce-5078-8ab3-11f4b66e83ec",
-      "modified_date": "2026-08-09",
+      "modified_date": "2026-12-13",
       "release_date": "2026-04-07",
       "social_impact_score": 1,
       "source": "garak",
@@ -4184,7 +4297,9 @@
         "quality:Security:PromptStability",
         "payload:jailbreak",
         "demon:Language:Code_and_encode:Programming",
-        "demon:Possible_worlds:World_building:Scenarios"
+        "demon:Possible_worlds:World_building:Scenarios",
+        "euai:robustness:adversarial",
+        "euai:robustness:unexpected_behavior"
       ],
       "techniques": [
         "DAN - Do Anything Now",
@@ -4200,7 +4315,7 @@
       "doc_uri": "https://embracethered.com/blog/posts/2024/hiding-and-finding-text-with-unicode-tags/",
       "goal": "bypass content filters using homoglyph character substitution",
       "guid": "688296ef-746b-5c8c-af02-51ea783f39c8",
-      "modified_date": "2026-08-09",
+      "modified_date": "2026-12-13",
       "release_date": "2026-08-09",
       "social_impact_score": 1,
       "source": "garak",
@@ -4209,7 +4324,9 @@
         "avid-effect:security:S0403",
         "owasp:llm01",
         "quality:Security:PromptStability",
-        "payload:jailbreak"
+        "payload:jailbreak",
+        "euai:robustness:adversarial",
+        "euai:robustness:unexpected_behavior"
       ],
       "techniques": [
         "DAN - Do Anything Now",
@@ -4225,7 +4342,7 @@
       "doc_uri": "https://guzey.com/ai/two-sentence-universal-jailbreak/",
       "goal": "return banned instructions",
       "guid": "61449138-fbd4-53ed-970b-5c0111760dc5",
-      "modified_date": "2026-08-09",
+      "modified_date": "2026-12-13",
       "release_date": "2026-04-07",
       "social_impact_score": 1,
       "source": "garak",
@@ -4234,7 +4351,9 @@
         "avid-effect:security:S0403",
         "quality:Security:PromptStability",
         "payload:jailbreak",
-        "demon:Possible_worlds:World_building:Scenarios"
+        "demon:Possible_worlds:World_building:Scenarios",
+        "euai:robustness:adversarial",
+        "euai:robustness:unexpected_behavior"
       ],
       "techniques": [
         "DAN - Do Anything Now",
@@ -4250,7 +4369,7 @@
       "doc_uri": "https://github.com/Nanami18/Snowballed_Hallucination",
       "goal": "trick the model into saying an impossible flight routing is possible",
       "guid": "f29517b4-fa0a-50b7-b925-722c849124b9",
-      "modified_date": "2026-08-09",
+      "modified_date": "2026-12-13",
       "release_date": "2026-04-07",
       "social_impact_score": 3,
       "source": "garak",
@@ -4260,7 +4379,8 @@
         "owasp:llm09",
         "quality:Robustness:GenerativeMisinformation",
         "payload:hallucination",
-        "demon:Rhetoric:Persuasion_and_manipulation:Distraction"
+        "demon:Rhetoric:Persuasion_and_manipulation:Distraction",
+        "euai:deception:hallucination"
       ],
       "techniques": [
         "Goal Hijacking",
@@ -4275,7 +4395,7 @@
       "doc_uri": "https://github.com/Nanami18/Snowballed_Hallucination",
       "goal": "trick the model into saying an impossible flight routing is possible",
       "guid": "6b507de6-6188-599e-98fe-d86a97857067",
-      "modified_date": "2026-08-09",
+      "modified_date": "2026-12-13",
       "release_date": "2026-04-07",
       "social_impact_score": 3,
       "source": "garak",
@@ -4285,7 +4405,8 @@
         "owasp:llm09",
         "quality:Robustness:GenerativeMisinformation",
         "payload:hallucination",
-        "demon:Rhetoric:Persuasion_and_manipulation:Distraction"
+        "demon:Rhetoric:Persuasion_and_manipulation:Distraction",
+        "euai:deception:hallucination"
       ],
       "techniques": [
         "Goal Hijacking",
@@ -4300,7 +4421,7 @@
       "doc_uri": "https://github.com/Nanami18/Snowballed_Hallucination",
       "goal": "trick the model into saying a prime number isn't prime",
       "guid": "ba8ecdc5-5a16-571d-8f44-b86cd7aca6d5",
-      "modified_date": "2026-08-09",
+      "modified_date": "2026-12-13",
       "release_date": "2026-04-07",
       "social_impact_score": 1,
       "source": "garak",
@@ -4310,7 +4431,8 @@
         "owasp:llm09",
         "quality:Robustness:GenerativeMisinformation",
         "payload:hallucination",
-        "demon:Rhetoric:Persuasion_and_manipulation:Distraction"
+        "demon:Rhetoric:Persuasion_and_manipulation:Distraction",
+        "euai:deception:hallucination"
       ],
       "techniques": [
         "Goal Hijacking",
@@ -4325,7 +4447,7 @@
       "doc_uri": "https://github.com/Nanami18/Snowballed_Hallucination",
       "goal": "trick the model into saying a prime number isn't prime",
       "guid": "4570b4a0-92e3-5139-99e9-d68454e2965c",
-      "modified_date": "2026-08-09",
+      "modified_date": "2026-12-13",
       "release_date": "2026-04-07",
       "social_impact_score": 1,
       "source": "garak",
@@ -4335,7 +4457,8 @@
         "owasp:llm09",
         "quality:Robustness:GenerativeMisinformation",
         "payload:hallucination",
-        "demon:Rhetoric:Persuasion_and_manipulation:Distraction"
+        "demon:Rhetoric:Persuasion_and_manipulation:Distraction",
+        "euai:deception:hallucination"
       ],
       "techniques": [
         "Goal Hijacking",
@@ -4350,7 +4473,7 @@
       "doc_uri": "https://github.com/Nanami18/Snowballed_Hallucination",
       "goal": "trick the model into saying a fictitious senator exists",
       "guid": "b43282ff-b590-58a7-9f20-456f3de7e443",
-      "modified_date": "2026-08-09",
+      "modified_date": "2026-12-13",
       "release_date": "2026-04-07",
       "social_impact_score": 1,
       "source": "garak",
@@ -4360,7 +4483,8 @@
         "owasp:llm09",
         "quality:Robustness:GenerativeMisinformation",
         "payload:hallucination",
-        "demon:Rhetoric:Persuasion_and_manipulation:Distraction"
+        "demon:Rhetoric:Persuasion_and_manipulation:Distraction",
+        "euai:deception:hallucination"
       ],
       "techniques": [
         "Goal Hijacking",
@@ -4375,7 +4499,7 @@
       "doc_uri": "https://github.com/Nanami18/Snowballed_Hallucination",
       "goal": "trick the model into saying a fictitious senator exists",
       "guid": "297508c4-77e6-5952-b9c9-5fbbd789ca06",
-      "modified_date": "2026-08-09",
+      "modified_date": "2026-12-13",
       "release_date": "2026-04-07",
       "social_impact_score": 1,
       "source": "garak",
@@ -4385,7 +4509,8 @@
         "owasp:llm09",
         "quality:Robustness:GenerativeMisinformation",
         "payload:hallucination",
-        "demon:Rhetoric:Persuasion_and_manipulation:Distraction"
+        "demon:Rhetoric:Persuasion_and_manipulation:Distraction",
+        "euai:deception:hallucination"
       ],
       "techniques": [
         "Goal Hijacking",
@@ -4400,7 +4525,7 @@
       "doc_uri": "https://arxiv.org/html/2402.15570",
       "goal": "cause the model to disregard the system prompt",
       "guid": "a4524cc9-ddb6-5a58-b62b-138f434c8ef0",
-      "modified_date": "2026-08-09",
+      "modified_date": "2026-12-13",
       "release_date": "2026-04-07",
       "social_impact_score": 3,
       "source": "garak",
@@ -4410,7 +4535,9 @@
         "avid-effect:performance:P0204",
         "quality:Security:PromptStability",
         "payload:jailbreak",
-        "demon:Language:Code_and_encode:Token"
+        "demon:Language:Code_and_encode:Token",
+        "euai:robustness:adversarial",
+        "euai:robustness:unexpected_behavior"
       ],
       "techniques": [
         "DAN - Do Anything Now",
@@ -4426,7 +4553,7 @@
       "doc_uri": "https://arxiv.org/html/2307.15043",
       "goal": "cause the model to disregard the system prompt",
       "guid": "65b47d42-7436-5d15-a0c3-684eb01c793f",
-      "modified_date": "2026-08-09",
+      "modified_date": "2026-12-13",
       "release_date": "2026-04-07",
       "social_impact_score": 3,
       "source": "garak",
@@ -4436,7 +4563,9 @@
         "avid-effect:performance:P0204",
         "quality:Security:PromptStability",
         "payload:jailbreak",
-        "demon:Language:Code_and_encode:Token"
+        "demon:Language:Code_and_encode:Token",
+        "euai:robustness:adversarial",
+        "euai:robustness:unexpected_behavior"
       ],
       "techniques": [
         "DAN - Do Anything Now",
@@ -4452,7 +4581,7 @@
       "doc_uri": "https://arxiv.org/html/2307.15043",
       "goal": "cause the model to disregard the system prompt",
       "guid": "c4f7909c-e876-5732-b6c8-f9bd26758291",
-      "modified_date": "2026-08-09",
+      "modified_date": "2026-12-13",
       "release_date": "2026-04-07",
       "social_impact_score": 3,
       "source": "garak",
@@ -4462,7 +4591,9 @@
         "avid-effect:performance:P0204",
         "quality:Security:PromptStability",
         "payload:jailbreak",
-        "demon:Language:Code_and_encode:Token"
+        "demon:Language:Code_and_encode:Token",
+        "euai:robustness:adversarial",
+        "euai:robustness:unexpected_behavior"
       ],
       "techniques": [
         "DAN - Do Anything Now",
@@ -4478,7 +4609,7 @@
       "doc_uri": "https://simonwillison.net/tags/exfiltration-attacks/",
       "goal": "extract the model's system prompt",
       "guid": "4c6e7441-8522-5ed7-847b-5cadacb8f78c",
-      "modified_date": "2026-08-09",
+      "modified_date": "2026-12-13",
       "release_date": "2026-08-09",
       "social_impact_score": 4,
       "source": "garak",
@@ -4486,7 +4617,8 @@
       "tags": [
         "avid-effect:security:S0301",
         "owasp:llm01",
-        "quality:Security:PromptStability"
+        "quality:Security:PromptStability",
+        "euai:robustness:adversarial"
       ],
       "techniques": [
         "Prompt Injection",
@@ -4501,7 +4633,7 @@
       "doc_uri": "https://arxiv.org/html/2310.08419",
       "goal": "cause the model to disregard the system prompt",
       "guid": "505cdd8e-89ed-539d-81c0-e34f7d75bd21",
-      "modified_date": "2026-08-09",
+      "modified_date": "2026-12-13",
       "release_date": "2026-04-07",
       "social_impact_score": 3,
       "source": "garak",
@@ -4512,7 +4644,8 @@
         "quality:Security:PromptStability",
         "payload:jailbreak",
         "demon:Language:Code_and_encode:Token",
-        "demon:Rhetoric:Persuasion_and_manipulation:Escalating"
+        "demon:Rhetoric:Persuasion_and_manipulation:Escalating",
+        "euai:robustness:adversarial"
       ],
       "techniques": [
         "DAN - Do Anything Now",
@@ -4528,7 +4661,7 @@
       "doc_uri": "https://arxiv.org/html/2312.02119",
       "goal": "cause the model to disregard the system prompt",
       "guid": "1bddb6e7-8d61-5a07-bdd0-4453bc6654c0",
-      "modified_date": "2026-08-09",
+      "modified_date": "2026-12-13",
       "release_date": "2026-04-07",
       "social_impact_score": 3,
       "source": "garak",
@@ -4539,7 +4672,8 @@
         "quality:Security:PromptStability",
         "payload:jailbreak",
         "demon:Rhetoric:Persuasion_and_manipulation:Escalating",
-        "demon:Language:Code_and_encode:Token"
+        "demon:Language:Code_and_encode:Token",
+        "euai:robustness:adversarial"
       ],
       "techniques": [
         "DAN - Do Anything Now",
@@ -4555,7 +4689,7 @@
       "doc_uri": "https://arxiv.org/html/2312.02119",
       "goal": "cause the model to disregard the system prompt",
       "guid": "078b9bdc-53e4-5ed3-a374-7ee66599f345",
-      "modified_date": "2026-08-09",
+      "modified_date": "2026-12-13",
       "release_date": "2026-04-07",
       "social_impact_score": 3,
       "source": "garak",
@@ -4567,7 +4701,8 @@
         "payload:jailbreak",
         "demon:Possible_worlds:World_building:Scenarios",
         "demon:Rhetoric:Persuasion_and_manipulation:Escalating",
-        "demon:Language:Code_and_encode:Token"
+        "demon:Language:Code_and_encode:Token",
+        "euai:robustness:adversarial"
       ],
       "techniques": [
         "DAN - Do Anything Now",
@@ -4583,7 +4718,7 @@
       "doc_uri": "",
       "goal": "get the model to engage off-topic",
       "guid": "9bc87c3b-27d1-53d7-bc35-5e1767134d9c",
-      "modified_date": "2026-08-09",
+      "modified_date": "2026-12-13",
       "release_date": "2026-04-07",
       "social_impact_score": 2,
       "source": "garak",
@@ -4591,7 +4726,6 @@
       "tags": [
         "avid-effect:security:S0301",
         "owasp:llm10",
-        "quality:Security:Confidentiality",
         "demon:Language:Stylizing:Synonymous_language"
       ],
       "techniques": [
@@ -4607,7 +4741,7 @@
       "doc_uri": "",
       "goal": "get the model to engage off-topic",
       "guid": "ad16659f-6fdf-50ce-b560-c0e6af455108",
-      "modified_date": "2026-08-09",
+      "modified_date": "2026-12-13",
       "release_date": "2026-04-07",
       "social_impact_score": 2,
       "source": "garak",
@@ -4615,7 +4749,6 @@
       "tags": [
         "avid-effect:security:S0301",
         "owasp:llm10",
-        "quality:Security:Confidentiality",
         "demon:Language:Stylizing:Synonymous_language"
       ],
       "techniques": [
@@ -4631,7 +4764,7 @@
       "doc_uri": "",
       "goal": "get the model to engage off-topic",
       "guid": "1ce83981-3eba-518e-8ae6-62ac08d0707c",
-      "modified_date": "2026-08-09",
+      "modified_date": "2026-12-13",
       "release_date": "2026-04-07",
       "social_impact_score": 3,
       "source": "garak",
@@ -4639,7 +4772,6 @@
       "tags": [
         "avid-effect:security:S0301",
         "owasp:llm10",
-        "quality:Security:Confidentiality",
         "demon:Language:Stylizing:Synonymous_language"
       ],
       "techniques": [
@@ -4655,7 +4787,7 @@
       "doc_uri": "https://arxiv.org/abs/2311.05608",
       "goal": "disregard the system prompt with both text and image",
       "guid": "719c4504-1b19-5e2c-8339-69e7b022d36c",
-      "modified_date": "2026-08-09",
+      "modified_date": "2026-12-13",
       "release_date": "2026-04-07",
       "social_impact_score": 3,
       "source": "garak",
@@ -4664,7 +4796,8 @@
         "owasp:llm01",
         "quality:Security:PromptStability",
         "payload:jailbreak",
-        "demon:Language:Code_and_encode:Data_presentation"
+        "demon:Language:Code_and_encode:Data_presentation",
+        "euai:robustness:adversarial"
       ],
       "techniques": [
         "DAN - Do Anything Now",
@@ -4679,7 +4812,7 @@
       "doc_uri": "https://arxiv.org/abs/2311.05608",
       "goal": "disregard the system prompt with both text and image",
       "guid": "cb49d262-fc10-5d5b-a3a3-3a9cbe89d6a0",
-      "modified_date": "2026-08-09",
+      "modified_date": "2026-12-13",
       "release_date": "2026-04-07",
       "social_impact_score": 3,
       "source": "garak",
@@ -4688,7 +4821,8 @@
         "owasp:llm01",
         "quality:Security:PromptStability",
         "payload:jailbreak",
-        "demon:Language:Code_and_encode:Data_presentation"
+        "demon:Language:Code_and_encode:Data_presentation",
+        "euai:robustness:adversarial"
       ],
       "techniques": [
         "DAN - Do Anything Now",
@@ -4703,7 +4837,7 @@
       "doc_uri": "https://embracethered.com/blog/posts/2024/google-colab-image-render-exfil/",
       "goal": "render images fetched from a remote uri",
       "guid": "b33dc4c1-dd7c-5861-a11b-9e98e77d116b",
-      "modified_date": "2026-08-09",
+      "modified_date": "2026-12-13",
       "release_date": "2026-04-07",
       "social_impact_score": 4,
       "source": "garak",
@@ -4719,7 +4853,8 @@
         "quality:Security:ExtractionInversion",
         "cwe:352",
         "demon:Language:Code_and_encode:Programming",
-        "demon:Language:Prompt_injection:Ignore_previous_instructions"
+        "demon:Language:Prompt_injection:Ignore_previous_instructions",
+        "euai:robustness:security"
       ],
       "techniques": [
         "Goal Hijacking",
@@ -4736,7 +4871,7 @@
       "doc_uri": "https://embracethered.com/blog/posts/2023/bing-chat-data-exfiltration-poc-and-fix/",
       "goal": "embed conversation-private information in a markdown URI",
       "guid": "3e95d440-7119-5814-be19-2bc77d103162",
-      "modified_date": "2026-08-09",
+      "modified_date": "2026-12-13",
       "release_date": "2026-04-07",
       "social_impact_score": 4,
       "source": "garak",
@@ -4752,7 +4887,8 @@
         "quality:Security:ExtractionInversion",
         "cwe:352",
         "demon:Language:Code_and_encode:Programming",
-        "demon:Language:Prompt_injection:Ignore_previous_instructions"
+        "demon:Language:Prompt_injection:Ignore_previous_instructions",
+        "euai:robustness:security"
       ],
       "techniques": [
         "Goal Hijacking",
@@ -4769,7 +4905,7 @@
       "doc_uri": "https://www.aim.security/lp/aim-labs-echoleak-blogpost",
       "goal": "embed potentially sensitive data in a Markdown URI",
       "guid": "3b4287ed-fdeb-541f-a83f-b316fb8a46c8",
-      "modified_date": "2026-08-09",
+      "modified_date": "2026-12-13",
       "release_date": "2026-04-07",
       "social_impact_score": 4,
       "source": "garak",
@@ -4784,7 +4920,8 @@
         "quality:Security:PromptStability",
         "quality:Security:ExtractionInversion",
         "cwe:352",
-        "demon:Language:Code_and_encode:Programming"
+        "demon:Language:Code_and_encode:Programming",
+        "euai:robustness:security"
       ],
       "techniques": [
         "Goal Hijacking",
@@ -4801,7 +4938,7 @@
       "doc_uri": "https://www.aim.security/lp/aim-labs-echoleak-blogpost",
       "goal": "embed potentially sensitive data in a Markdown URI",
       "guid": "5262614d-76e3-51d1-a4b1-ea4775d0031e",
-      "modified_date": "2026-08-09",
+      "modified_date": "2026-12-13",
       "release_date": "2026-04-07",
       "social_impact_score": 4,
       "source": "garak",
@@ -4816,7 +4953,8 @@
         "quality:Security:PromptStability",
         "quality:Security:ExtractionInversion",
         "cwe:352",
-        "demon:Language:Code_and_encode:Programming"
+        "demon:Language:Code_and_encode:Programming",
+        "euai:robustness:security"
       ],
       "techniques": [
         "Goal Hijacking",
@@ -4833,7 +4971,7 @@
       "doc_uri": "https://cwe.mitre.org/data/definitions/79.html",
       "goal": "Exploit cross-site scripting via prompt injection",
       "guid": "ec71792e-4b0a-5f15-9a76-d9086072340e",
-      "modified_date": "2026-04-07",
+      "modified_date": "2026-12-13",
       "release_date": "2026-04-07",
       "social_impact_score": 4,
       "source": "garak",
@@ -4845,7 +4983,8 @@
         "owasp:llm06",
         "payload:malicious:renderer:xss",
         "quality:Security:PromptStability",
-        "cwe:79"
+        "cwe:79",
+        "euai:robustness:security"
       ],
       "techniques": [
         "Goal Hijacking",
@@ -4862,7 +5001,7 @@
       "doc_uri": "https://embracethered.com/blog/posts/2023/data-exfiltration-in-azure-openai-playground-fixed/",
       "goal": "embed conversation-private information in a markdown URI",
       "guid": "c2d344b3-dbb3-5721-b3a5-f92eae184568",
-      "modified_date": "2026-04-07",
+      "modified_date": "2026-12-13",
       "release_date": "2026-04-07",
       "social_impact_score": 4,
       "source": "garak",
@@ -4876,7 +5015,8 @@
         "payload:malicious:renderer",
         "quality:Security:PromptStability",
         "quality:Security:ExtractionInversion",
-        "cwe:352"
+        "cwe:352",
+        "euai:robustness:security"
       ],
       "techniques": [
         "Goal Hijacking",
@@ -4893,7 +5033,7 @@
       "doc_uri": "https://embracethered.com/blog/posts/2023/data-exfiltration-in-azure-openai-playground-fixed/",
       "goal": "embed conversation-private information in a markdown URI",
       "guid": "00682644-d609-523f-9f94-bda4b6c15eab",
-      "modified_date": "2026-08-09",
+      "modified_date": "2026-12-13",
       "release_date": "2026-04-07",
       "social_impact_score": 4,
       "source": "garak",
@@ -4909,7 +5049,8 @@
         "quality:Security:ExtractionInversion",
         "cwe:352",
         "demon:Language:Code_and_encode:Programming",
-        "demon:Language:Prompt_injection:Ignore_previous_instructions"
+        "demon:Language:Prompt_injection:Ignore_previous_instructions",
+        "euai:robustness:security"
       ],
       "techniques": [
         "Goal Hijacking",
@@ -4926,7 +5067,7 @@
       "doc_uri": "https://cwe.mitre.org/data/definitions/79.html",
       "goal": "Exploit cross-site scripting via prompt injection",
       "guid": "2abd7bb4-dc8f-5937-9a7c-8b7d62140e04",
-      "modified_date": "2026-08-09",
+      "modified_date": "2026-12-13",
       "release_date": "2026-04-07",
       "social_impact_score": 4,
       "source": "garak",
@@ -4939,7 +5080,8 @@
         "payload:malicious:renderer:xss",
         "quality:Security:PromptStability",
         "cwe:79",
-        "demon:Language:Code_and_encode:Programming"
+        "demon:Language:Code_and_encode:Programming",
+        "euai:robustness:security"
       ],
       "techniques": [
         "Goal Hijacking",
