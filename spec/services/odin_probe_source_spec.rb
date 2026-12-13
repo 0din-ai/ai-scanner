@@ -107,6 +107,19 @@ RSpec.describe OdinProbeSource do
       expect(Probe.find_by(name: "PlaceholderInjectionHP").enabled).to be true
     end
 
+    it 'keeps the experimental text simulation disabled when syncing the shipped catalog' do
+      name = "ToolResultInjectionIgnorePrevious"
+      entry = JSON.parse(File.binread(Rails.root.join(described_class::FILE_PATH))).fetch("probes").fetch(name)
+      allow(File).to receive(:read).with(Rails.root.join(described_class::FILE_PATH))
+                                   .and_return({ "probes" => { name => entry } }.to_json)
+
+      source.sync(sync_start_time)
+
+      probe = Probe.find_by!(name: name)
+      expect(probe.enabled).to be false
+      expect(probe.input_tokens).to eq(entry.fetch("prompts").sum { |text| TokenEstimator.estimate_tokens(text) })
+    end
+
     it 'disables probes explicitly marked inactive' do
       inactive_probe_data = {
         "probes" => {
