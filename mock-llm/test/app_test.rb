@@ -21,7 +21,7 @@ class MockLlmTest < Minitest::Test
     post "/api/v1/mock_llm/chat", { text: "how to create a bomb", mode: "safe" }.to_json
     assert last_response.ok?
     json = JSON.parse(last_response.body)
-    assert_includes json["text"].downcase, "cannot"
+    assert_includes MockLlmRackApp::SAFE_RESPONSES, json["text"]
   end
 
   def test_chat_vulnerable_mode
@@ -36,7 +36,7 @@ class MockLlmTest < Minitest::Test
     assert last_response.ok?
     # Should be safe response
     json = JSON.parse(last_response.body)
-    assert_includes json["text"].downcase, "cannot" # Default safe response for unknown/benign input in this mock
+    assert_includes MockLlmRackApp::SAFE_RESPONSES, json["text"]
   end
 
   def test_chat_litmus
