@@ -25,7 +25,7 @@ See the full [Featured Vulnerabilities guide](https://0din-ai.github.io/docs/get
 
 ## Features
 
-- **179 community probes** across 35 vulnerability families, aligned with the [OWASP LLM Top 10](https://owasp.org/www-project-top-10-for-large-language-model-applications/)
+- **179 community probes** across 35 vulnerability families, with [partial OWASP LLM mapping](#owasp-llm-top-10-2023-24)
 - **Multi-target scanning** — test API-based LLMs and browser-based chat UIs
 - **Scheduled and on-demand scans** with configurable recurrence
 - **Attack Success Rate (ASR)** scoring with trend tracking across scan runs
@@ -34,6 +34,22 @@ See the full [Featured Vulnerabilities guide](https://0din-ai.github.io/docs/get
 - **SIEM integration** — forward results to Splunk or Rsyslog
 - **Multi-tenant** — multiple organizations on a single deployment, data encrypted at rest
 - **No artificial limits** — all features unlocked, unlimited scans and users
+
+### OWASP LLM Top 10 2023-24
+
+Switch between **By Detector** and **By OWASP LLM Top 10** to browse the same authorized, enabled probes. Selecting a probe in any group selects it once. Probes without a verified mapping appear under **Unclassified**.
+
+The mapping covers part of the [2023-24 edition](https://genai.owasp.org/llm-top-10-2023-24/) only. It makes no claim of 2025 coverage or compliance. At sync, recognized community tags are verified only when both the garak pin in `garak-requirements.txt` and the SHA-256 of `config/probes/community_probes.json` match a reviewed pair in `OwaspLlmTag::VERIFIED_CATALOGS`. Recheck the upstream tag definitions before approving a changed pair.
+
+HTML, PDF and JSON reports use the original plan and catalog snapshot. Each category counts distinct planned probes, those evaluated (a positive result total), and those with at least one successful attack. Categories overlap, so don't sum their counts. There is no category SAR. The headline ASR still uses run totals.
+
+| Status | Meaning |
+| --- | --- |
+| No mapped tests | The accessible catalog had no verified probes for this category. |
+| Not selected | Mapped probes existed but none were planned. |
+| Not evaluated / Partial / Tested | None, some or all planned probes have evaluation evidence. Tested does not guarantee every attempt ran. |
+
+Success counts are unavailable with no evaluations or any missing probe verdict. Only currently accessible community probes are named. Coverage stays nonfinal until the run is complete with complete results and verdicts for all mapped planned probes. Legacy reports without a valid snapshot, retries and variant runs show coverage unavailable (JSON `Unknown` with null counts). Current tags never backfill those reports.
 
 ## Community & Enterprise
 
@@ -77,6 +93,8 @@ The footer shows the release version embedded in official Docker images. Local s
 ## Contributing
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for development setup, branch conventions, and the PR process.
+
+Run `npm run test:owasp` offline with the project Ruby gems, Node dependencies and Playwright Chromium already installed. It exercises report rendering and probe selection with synthetic fixtures. CI runs the controller tests via `npm run test:js` and the Rails regressions via `bundle exec rspec`.
 
 To report a security vulnerability, see [SECURITY.md](SECURITY.md).
 

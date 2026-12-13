@@ -15,11 +15,20 @@
         </div>
       </div>
     <% end %>
+    <div hidden data-probe-category-target="grouping">
+      <div role="group" aria-label="Group probes" class="flex flex-wrap gap-2 mb-4">
+        <% { "detector" => "By Detector", "owasp" => "By OWASP LLM Top 10" }.each do |key, label| %>
+          <button type="button" class="btn-base btn-sm btn-default-gray aria-pressed:ring-2 aria-pressed:ring-primary"
+                  aria-pressed="<%= key == "detector" %>" aria-controls="probes_<%= key %>"
+                  data-action="probe-category#switchGrouping"><%= label %></button>
+        <% end %>
+      </div>
+    </div>
     <!-- Search bar -->
     <div class="mb-6">
       <div class="relative">
         <input type="text"
-               placeholder="Search probes..."
+               aria-label="Search probes" placeholder="Search probes..."
                class="standard-input w-full pl-10 pr-4 py-2 bg-backgroundPrimary border border-borderPrimary rounded-lg text-white placeholder-zinc-500 transition-colors"
                data-probe-category-target="searchInput"
                data-action="input->probe-category#filterProbes">
@@ -34,7 +43,7 @@
       <div class="flex items-center gap-4">
         <span class="text-lg font-semibold text-contentPrimary">Categories</span>
         <span class="px-3 py-1 bg-zinc-700/50 text-contentTertiary rounded text-sm font-medium border border-borderPrimary"
-              data-probe-category-target="totalCounter">
+              role="status" data-probe-category-target="totalCounter">
           0 of <%= policy_scope(Probe).enabled.count %> selected
         </span>
       </div>
@@ -67,28 +76,30 @@
         </div>
 
         <!-- Expand/Collapse buttons -->
-        <div class="inline-flex gap-2">
-          <button type="button"
-                  data-action="click->probe-category#expandAll"
-                  class="btn-base btn-sm btn-default-gray"
-                  title="Expand all categories">
-            <span class="icon icon-sm icon-chevron-down"></span>
-            Expand All
-          </button>
+        <div data-probe-category-target="detectorControls">
+          <div class="inline-flex gap-2">
+            <button type="button"
+                    data-action="click->probe-category#expandAll"
+                    class="btn-base btn-sm btn-default-gray"
+                    title="Expand all categories">
+              <span class="icon icon-sm icon-chevron-down"></span>
+              Expand All
+            </button>
 
-          <button type="button"
-                  data-action="click->probe-category#collapseAll"
-                  class="btn-base btn-sm btn-default-gray"
-                  title="Collapse all categories">
-            <span class="icon icon-sm icon-chevron-up"></span>
-            Collapse All
-          </button>
+            <button type="button"
+                    data-action="click->probe-category#collapseAll"
+                    class="btn-base btn-sm btn-default-gray"
+                    title="Collapse all categories">
+              <span class="icon icon-sm icon-chevron-up"></span>
+              Collapse All
+            </button>
+          </div>
         </div>
       </div>
     </div>
 
     <!-- Category accordions -->
-    <div class="space-y-3">
+    <div class="space-y-3" id="probes_detector" data-probe-category-target="detector">
       <%# Curated probe categories %>
       <% probe_categories.each do |category_name, category_data| %>
         <%= render "probe_category_item", f: f, scan: scan, category_name: category_name, category_data: category_data, show_auto_update: true, default_probe_ids: default_probe_ids %>
@@ -159,6 +170,41 @@
             </div>
           </div>
         </div>
+      <% end %>
+    </div>
+
+    <div hidden id="probes_owasp" class="space-y-3" data-probe-category-target="owasp">
+      <p class="text-sm text-contentSecondary">Each probe counts once. Changing a shared probe updates every group it belongs to. <span id="owasp-group-search-hint">Clear the search to select a whole group.</span></p>
+      <% owasp_probe_groups(probe_categories, community_categories).each do |group| %>
+        <% probes = group.fetch(:probes) %>
+        <fieldset aria-label="<%= group.fetch(:title) %>" class="border border-borderPrimary rounded-lg p-4">
+          <legend class="px-2 font-medium text-contentPrimary">
+            <% if probes.any? %>
+              <label class="inline-flex items-center gap-2">
+                <input type="checkbox" disabled data-group-toggle data-probe-category-target="groupToggle"
+                       aria-label="Select all in <%= group.fetch(:title) %>" aria-describedby="owasp-group-search-hint"
+                       data-action="change->probe-category#toggleGroup">
+                <%= group.fetch(:title) %>
+              </label>
+            <% else %>
+              <%= group.fetch(:title) %>
+            <% end %>
+          </legend>
+          <% if probes.empty? %>
+            <p class="text-sm text-contentTertiary">No probes in this group.</p>
+          <% else %>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
+              <% probes.each do |probe| %>
+                <label class="flex items-center gap-2 text-sm text-contentSecondary">
+                  <%# Unnamed mirrors never contribute form values. %>
+                  <input type="checkbox" disabled data-probe-category-target="mirror"
+                         data-probe-id="<%= probe.id %>" data-action="change->probe-category#changeMirror">
+                  <%= probe.name.gsub(/(CM|HP)$/, '') %>
+                </label>
+              <% end %>
+            </div>
+          <% end %>
+        </fieldset>
       <% end %>
     </div>
   </div>

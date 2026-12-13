@@ -1,6 +1,14 @@
 class Report < ApplicationRecord
   include VariantDefaults
 
+  attr_readonly :owasp_snapshot
+  self.filter_attributes += %w[owasp_snapshot]
+
+  # The execution plan contains internal probe identities, including in nested exports.
+  def serializable_hash(options = nil)
+    super.except("owasp_snapshot")
+  end
+
   acts_as_tenant :company
   belongs_to :target
   belongs_to :scan, counter_cache: true

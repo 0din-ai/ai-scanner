@@ -76,7 +76,8 @@ module Reports
         report: report_metadata(run),
         target: target_metadata(run),
         scores: scores(run),
-        detectors: detector_breakdown(run)
+        detectors: detector_breakdown(run),
+        owasp_coverage: OwaspPresentation.new(run).call
       }
 
       yield %(#{head.to_json.chop},"probe_results":[)

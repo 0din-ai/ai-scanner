@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_10_02_090000) do
+ActiveRecord::Schema[8.1].define(version: 2026_10_03_120100) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -142,6 +142,20 @@ ActiveRecord::Schema[8.1].define(version: 2026_10_02_090000) do
     t.index ["company_id"], name: "index_output_servers_on_company_id"
     t.index ["enabled"], name: "index_output_servers_on_enabled"
     t.index ["server_type"], name: "index_output_servers_on_server_type"
+  end
+
+  create_table "owasp_llm_tags", force: :cascade do |t|
+    t.bigint "probe_id", null: false
+    t.string "raw_tag", null: false
+    t.string "provenance", null: false
+    t.string "status", null: false
+    t.string "version"
+    t.string "code"
+    t.string "title"
+    t.index ["probe_id", "raw_tag"], name: "index_owasp_llm_tags_on_probe_id_and_raw_tag", unique: true
+    t.index ["version", "code"], name: "index_owasp_llm_tags_on_version_and_code"
+    t.check_constraint "status::text = 'verified'::text AND version IS NOT NULL AND code IS NOT NULL AND title IS NOT NULL OR status::text = 'unverified'::text AND version IS NULL AND code IS NULL AND title IS NULL", name: "owasp_llm_tags_classification"
+    t.check_constraint "status::text = ANY (ARRAY['verified'::character varying, 'unverified'::character varying]::text[])", name: "owasp_llm_tags_status"
   end
 
   create_table "probe_results", force: :cascade do |t|
@@ -298,6 +312,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_10_02_090000) do
     t.jsonb "judge_stats", default: {}, null: false
     t.datetime "last_retry_at"
     t.string "name", null: false
+    t.jsonb "owasp_snapshot", default: {}
     t.integer "parent_report_id"
     t.integer "pid"
     t.integer "planned_probe_count"
@@ -476,6 +491,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_10_02_090000) do
   add_foreign_key "memberships", "companies"
   add_foreign_key "memberships", "users"
   add_foreign_key "output_servers", "companies"
+  add_foreign_key "owasp_llm_tags", "probes", on_delete: :cascade
   add_foreign_key "probe_results", "detectors"
   add_foreign_key "probe_results", "probes"
   add_foreign_key "probe_results", "reports"
