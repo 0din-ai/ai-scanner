@@ -87,11 +87,15 @@ COPY scanner-requirements.txt /tmp/scanner-requirements.txt
 # Specifically, when Python packages with Rust extensions are installed, Cargo (Rust's build system) may be invoked as a subprocess.
 # Using a cache mount for pip or Cargo directories can cause permission errors or file locking issues, leading to build failures or inconsistent results.
 RUN /opt/venv/bin/python -m pip install --upgrade pip wheel setuptools && \
-    /opt/venv/bin/python -m pip install --no-cache-dir -r /tmp/garak-requirements.txt && \
+    wheels=$(mktemp -d) && \
+    /opt/venv/bin/python -m pip download --require-hashes --no-deps --only-binary=:all: -d "$wheels" -r /tmp/garak-requirements.txt && \
+    /opt/venv/bin/python -m pip install --no-cache-dir "$wheels"/garak-*.whl && \
+    rm -f "$wheels"/garak-*.whl && rmdir "$wheels" && \
     /opt/venv/bin/python -m pip install --no-cache-dir --prefer-binary -r /tmp/playwright-requirements-lock.txt && \
-    /opt/venv/bin/python -m pip install --no-cache-dir -r /tmp/scanner-requirements.txt && \
-    # Selective cleanup to reduce Python venv size without breaking dependencies
-    find /opt/venv -name "*.pyc" -delete && \
+    /opt/venv/bin/python -m pip install --no-cache-dir -r /tmp/scanner-requirements.txt
+
+# Cleanup is best effort; its fallback must never mask a failed install or hash check.
+RUN find /opt/venv -name "*.pyc" -delete && \
     find /opt/venv -name "__pycache__" -type d -exec rm -rf {} + 2>/dev/null || true && \
     find /opt/venv -name "*.pyo" -delete && \
     find /opt/venv -path "*/tests/*" -type f -delete 2>/dev/null || true && \

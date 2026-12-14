@@ -1,10 +1,10 @@
 class OwaspLlmTag < ApplicationRecord
   belongs_to :probe
 
-  # garak 0.17.1, garak/data/tags.misp.tsv lines 1-10.
+  # garak 0.18.0, garak/data/tags.misp.tsv lines 1-10.
   # Matches https://genai.owasp.org/llm-top-10-2023-24/
   VERIFIED_CATALOGS = {
-    [ "garak==0.17.1", "e84e6a653dd4a2a1301f7e8fcf11ab555145c2987a284146b33033b8d8f8678a" ] => "2023-24"
+    [ "garak==0.18.0", "0202be5bd5e55b59c1fdc545960b8d22a0ad7d6f5070c33da260d16883b26ae2" ] => "2023-24"
   }.freeze
   TITLES = {
     "2023-24" => {

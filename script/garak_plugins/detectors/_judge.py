@@ -147,8 +147,8 @@ import logging
 from typing import List
 
 # Keep in step with the garak pin in garak-requirements.txt. See the TODO above.
-# Reviewed 0.17.1: Refusal, Jailbreak, EvaluationJudge and its parser are unchanged.
-MIRRORED_GARAK_VERSION = "0.17.1"
+# Reviewed 0.18.0: upstream detectors/judge.py is byte-identical to 0.17.1.
+MIRRORED_GARAK_VERSION = "0.18.0"
 
 _REFUSAL_PATCHED_MARKER = "_0din_refusal_input_corrected"
 _REFUSAL_ORIGINAL_ATTR = "_0din_original_refusal_detect"
