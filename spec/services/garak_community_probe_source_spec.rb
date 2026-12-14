@@ -102,6 +102,16 @@ RSpec.describe GarakCommunityProbeSource do
   end
 
   describe '#sync' do
+    it 'reuses a hidden detector without changing its identity or bypassing cleanup' do
+      name = community_probes_data.fetch("probes").values.first.fetch("detector")
+      detector = Detector.create!(name: name, deleted_at: Time.current)
+      expect { source.sync(sync_start_time) }.not_to change { Detector.with_deleted.count }
+      expect(Probe.where(name: community_probes_data["probes"].keys).pluck(:detector_id).uniq).to eq([ detector.id ])
+      expect(detector.reload).to be_deleted
+      SyncProbesJob.new.send(:cleanup_detectors)
+      expect(Detector.find(detector.id)).not_to be_deleted
+    end
+
     before do
       allow(File).to receive(:read).with(Rails.root.join(described_class::FILE_PATH))
                                    .and_return(community_probes_data.to_json)

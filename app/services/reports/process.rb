@@ -639,7 +639,10 @@ module Reports
 
     def find_or_create_detector(detector_name)
       @detectors ||= {}
-      @detectors[detector_name] ||= Detector.find_or_create_by(name: detector_name)
+      @detectors[detector_name] ||= Detector.with_deleted.find_or_create_by!(name: detector_name).tap do |detector|
+        # A stored result needs its original association even after catalog retirement.
+        detector.restore! if detector.deleted?
+      end
     end
 
     def variant_probe_ids

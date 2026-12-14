@@ -6,7 +6,8 @@ class DataSyncVersion < ApplicationRecord
   scope :for_type, ->(type) { where(sync_type: type) }
 
   def self.latest_for_type(type)
-    for_type(type).order(created_at: :desc).first
+    # Reapplying a previous checksum updates its row rather than inserting one.
+    for_type(type).order(Arel.sql("COALESCE(synced_at, created_at) DESC"), id: :desc).first
   end
 
   def self.needs_sync?(sync_type, file_path)

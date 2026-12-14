@@ -285,8 +285,16 @@ RSpec.describe Reports::Process, type: :service do
       end
 
       it 'processes the report data and creates detector results' do
-        expect(Detector).to receive(:find_or_create_by).with(name: 'test_detector').and_call_original
         expect { service.call }.to change { report.detector_results.count }.by(1)
+        expect(report.detector_results.first.detector.name).to eq('test_detector')
+      end
+
+      it 'restores the existing detector when a stored result references a retired name' do
+        retired = Detector.create!(name: 'test_detector', deleted_at: Time.current)
+        expect { service.call }.not_to change { Detector.with_deleted.count }
+        expect(report.detector_results.first.detector).to eq(retired)
+        expect(report.probe_results.first.detector).to eq(retired)
+        expect(retired.reload).not_to be_deleted
       end
 
       it 'creates probe results with attempt data' do

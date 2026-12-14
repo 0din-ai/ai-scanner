@@ -119,6 +119,19 @@ RSpec.describe DataSyncVersion, type: :model do
       expect(version.file_checksum).to be_present
     end
 
+    it "recognizes the last sync after an upgrade, rollback and re-upgrade" do
+      original = File.read(Rails.root.join(file_path))
+      [ original, "{}", original, "{}" ].each_with_index do |content, index|
+        travel_to(Time.utc(2026, 1, 1) + index.minutes) do
+          File.write(Rails.root.join(file_path), content)
+          expect(described_class.needs_sync?(sync_type, file_path)).to be(true)
+          described_class.record_sync(sync_type, file_path, record_count)
+          expect(described_class.needs_sync?(sync_type, file_path)).to be(false)
+        end
+      end
+      expect(described_class.for_type(sync_type).count).to eq(2)
+    end
+
     context "when a record with the same checksum already exists" do
       it "updates the existing record instead of creating a new one" do
         DataSyncVersion.record_sync(sync_type, file_path, record_count, { "note" => "first" })
