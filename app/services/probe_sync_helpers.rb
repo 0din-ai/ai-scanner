@@ -15,7 +15,9 @@ module ProbeSyncHelpers
       modified_date: probe_json["modified_date"],
       description: probe_json["description"],
       techniques: probe_json["techniques"]&.map { |t| Technique.find_or_create_by!(name: t) }.to_a,
-      detector_id: probe_json["detector"].present? ? Detector.find_or_create_by!(name: probe_json["detector"]).id : nil,
+      # The unique name index includes soft-deleted rows. Reuse their IDs;
+      # SyncProbesJob reconciles visibility after all sources have synced.
+      detector_id: probe_json["detector"].present? ? Detector.with_deleted.find_or_create_by!(name: probe_json["detector"]).id : nil,
       scores: scores,
       prompts: prompts,
       input_tokens: input_tokens,
