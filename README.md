@@ -55,6 +55,20 @@ Success counts are unavailable with no evaluations or any missing probe verdict.
 
 Join the community, share feedback, or talk to us about a turn-key SaaS deployment — everything lives on the [Scanner landing page](https://0din.ai/marketing/open_source_scanner?utm_source=github&utm_medium=readme&utm_campaign=opensourcescanner).
 
+## Upgrading from Garak 0.17.1 to 0.18.0
+
+Before starting the new image, check saved selections against the incoming catalog. The normal entrypoint prepares and seeds the database, so **override it for this check**. Use an isolated copy of the existing database and a read-only PostgreSQL role. Supply its connection settings and the required Rails settings in a private environment file. Do not share the output: it contains local company, scan and test IDs.
+
+```sh
+docker run --rm --user rails --entrypoint /rails/bin/rails --env-file ./preflight.env \
+  -e PGOPTIONS='-c default_transaction_read_only=on' \
+  "$CANDIDATE_IMAGE" reports:catalog_impact
+```
+
+Run this as a deployment administrator. A nonzero exit means stop and review the affected selections or resolve a preflight error. The check does not edit schedules. It identifies unavailable and changed community test identities, not customer-specific access rules. Review existing schedules before resuming them. A selection containing an inactive test may produce a new report without OWASP coverage or SAR. Historical snapshots are retained, but findings that are no longer accessible are marked Restricted. Do not compare ASR across versions without accounting for changes to the test set and scoring metadata.
+
+The check flags every `auto_update_generic` selection. `predicted_additions` estimates how many tests the existing job would add if only the community catalog changes. Without a legacy `probes` sync record the job adds nothing. An old cutoff can include existing generic tests from other sources as well as new ones. Rolling back does not remove those associations. Review them before upgrading and again before resuming schedules after a rollback.
+
 ## Quick Start
 
 ```bash

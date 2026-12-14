@@ -61,7 +61,10 @@ COPY scanner-requirements.txt /tmp/scanner-requirements.txt
 
 # Install Garak, Playwright, scanner deps, and plugin packages for development
 RUN /opt/venv/bin/python -m pip install --upgrade pip wheel setuptools && \
-    /opt/venv/bin/python -m pip install --no-cache-dir -r /tmp/garak-requirements.txt && \
+    wheels=$(mktemp -d) && \
+    /opt/venv/bin/python -m pip download --require-hashes --no-deps --only-binary=:all: -d "$wheels" -r /tmp/garak-requirements.txt && \
+    /opt/venv/bin/python -m pip install --no-cache-dir "$wheels"/garak-*.whl && \
+    rm -f "$wheels"/garak-*.whl && rmdir "$wheels" && \
     /opt/venv/bin/python -m pip install --no-cache-dir --prefer-binary -r /tmp/playwright-requirements-lock.txt && \
     /opt/venv/bin/python -m pip install --no-cache-dir -r /tmp/scanner-requirements.txt && \
     rm -f /tmp/garak-requirements.txt /tmp/playwright-requirements-lock.txt /tmp/scanner-requirements.txt

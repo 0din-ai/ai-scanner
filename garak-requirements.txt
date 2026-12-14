@@ -1,1 +1,1 @@
-garak==0.17.1
+garak==0.18.0 --hash=sha256:011e97f1c4d07a64c4313cadf48b07ee41e6b17d35ebb2f88cb9546366d4c762

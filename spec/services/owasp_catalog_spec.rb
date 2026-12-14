@@ -6,7 +6,7 @@ RSpec.describe "Checked-in OWASP catalog" do
   it "requires the reviewed pin and exact file bytes to verify community tags" do
     path = Rails.root.join(GarakCommunityProbeSource::FILE_PATH)
     digest = Digest::SHA256.file(path).hexdigest
-    pin = "garak==0.17.1"
+    pin = "garak==0.18.0"
     expect(OwaspLlmTag::VERIFIED_CATALOGS.fetch([ pin, digest ])).to eq("2023-24")
 
     probe = create(:probe, category: "garak", name: "adaptive_attacks.AdaptiveAttacks")
