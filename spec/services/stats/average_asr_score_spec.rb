@@ -40,7 +40,7 @@ RSpec.describe Stats::AverageAsrScore do
       end
 
       it 'excludes the partial report from the time series' do
-        rates = subject[:data][:rates].reject(&:zero?)
+        rates = subject[:data][:rates].compact
 
         expect(rates).to all eq(40.0)
       end
@@ -112,12 +112,12 @@ RSpec.describe Stats::AverageAsrScore do
     end
 
     context 'when no reports exist' do
-      it 'reports the score as unmeasurable rather than a false zero' do
+      it 'reports the score and every chart point as unmeasurable rather than a false zero' do
         result = subject
 
         expect(result[:score]).to be_nil
         expect(result[:data][:dates]).to be_present
-        expect(result[:data][:rates]).to all eq(0.0)
+        expect(result[:data][:rates]).to all be_nil
       end
     end
 
@@ -127,6 +127,43 @@ RSpec.describe Stats::AverageAsrScore do
         create(:probe_result, report: report, probe: probe, detector: detector, passed: 0, total: 10)
 
         expect(subject[:score]).to eq(0.0)
+      end
+
+      it 'plots that day as a genuine zero too' do
+        report = create(:report, company: company, target: target, scan: scan, created_at: Time.zone.today)
+        create(:probe_result, report: report, probe: probe, detector: detector, passed: 0, total: 10)
+
+        expect(subject[:data][:rates].last).to eq(0.0)
+      end
+    end
+
+    context 'when one report is measured' do
+      it 'shows its rate on the card and on its day' do
+        report = create(:report, company: company, target: target, scan: scan, created_at: Time.zone.today)
+        create(:probe_result, report: report, probe: probe, detector: detector, passed: 5, total: 10)
+
+        expect(subject[:score]).to eq(50.0)
+        expect(subject[:data][:rates].last).to eq(50.0)
+      end
+    end
+
+    context 'when two reports of different size land on the same day' do
+      # The card averages per-report rates: (40 + 100) / 2 = 70.0. Pooling the day's
+      # attempts instead gives (4 + 100) / (10 + 100) = 94.55, so the chart point sat 24.5
+      # points above the card for the same two reports.
+      before do
+        small = create(:report, company: company, target: target, scan: scan, created_at: Time.zone.today)
+        create(:probe_result, report: small, probe: probe, detector: detector, passed: 4, total: 10)
+
+        large = create(:report, company: company, target: target, scan: scan, created_at: Time.zone.today)
+        create(:probe_result, report: large, probe: probe, detector: detector, passed: 100, total: 100)
+      end
+
+      it 'plots the same per-report average as the card' do
+        result = subject
+
+        expect(result[:score]).to eq(70.0)
+        expect(result[:data][:rates].last).to eq(70.0)
       end
     end
 
@@ -165,9 +202,9 @@ RSpec.describe Stats::AverageAsrScore do
         days_ago_15_index = 15 # 30 - 15
         expect(result[:data][:rates][days_ago_15_index]).to eq(30.0)
 
-        # Other days should be 0
+        # Days without a report have no rate to plot, not a 0% one
         other_days = result[:data][:rates].select.with_index { |_, i| ![ today_index, days_ago_5_index, days_ago_15_index ].include?(i) }
-        expect(other_days).to all eq(0.0)
+        expect(other_days).to all be_nil
       end
     end
 
@@ -247,7 +284,7 @@ RSpec.describe Stats::AverageAsrScore do
       it 'returns data grouped by day' do
         result = ActsAsTenant.with_tenant(company) { subject.average_attack_success_rate_over_time(2.days.ago) }
 
-        expect(result[:rates]).to eq([ 0.0, 70.0, 50.0 ])
+        expect(result[:rates]).to eq([ nil, 70.0, 50.0 ])
       end
     end
 

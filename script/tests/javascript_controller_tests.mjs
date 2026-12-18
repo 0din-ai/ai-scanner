@@ -1885,6 +1885,59 @@ async function testDashboardControllerAvgAsrScoreRendering() {
   assert.equal(await renderedScoreText(42.5), "42.5%")
 }
 
+async function testDashboardControllerAvgAsrSparklineGaps() {
+  const { ControllerClass, context } = loadDashboardController()
+
+  // The service sends null for a day with nothing measured. Coercing it to 0 plots
+  // "every attack blocked" on days where nothing ran, so null must reach the chart as
+  // null, while a measured 0 stays a real 0.
+  // Array.from: the controller runs in its own vm realm, so its arrays have a different
+  // Array prototype and would never strictly deep-equal one built here.
+  const prepare = (rates) => Array.from(ControllerClass.prototype.prepareRatesForLineChart(rates))
+  assert.deepEqual(prepare([null, 40, null, null, 70, null]), [null, 40, null, null, 70, null])
+  assert.deepEqual(prepare([0, null, 0]), [0, null, 0])
+  assert.deepEqual(prepare([null, undefined, NaN, 25]), [25, 25])
+  assert.deepEqual(prepare([null, null, null]), [])
+  assert.deepEqual(prepare([]), [])
+
+  const captured = []
+  ControllerClass.prototype.upsertSparklineChart = function (_config, _element, data) {
+    captured.push(Array.from(data))
+  }
+  context.fetch = async () => ({
+    json: async () => ({ score: 55, data: { rates: [null, 40, null, 70] } })
+  })
+  const instance = new ControllerClass()
+  instance.totalHits3Target = { innerText: "" }
+  instance.initAvgAsrScores({})
+  await new Promise((resolve) => setTimeout(resolve, 0))
+  assert.deepEqual(captured, [[null, 40, null, 70]])
+}
+
+function testDashboardSparklineConnectsAcrossNulls() {
+  const { ControllerClass, context } = loadDashboardController()
+  let option = null
+  context.CHART_CONSTANTS = { LINE_WIDTH_DEFAULT: 2 }
+  context.echarts = {
+    init: () => ({
+      setOption: (value) => { option = value },
+      getZr: () => ({ off: () => {} })
+    })
+  }
+
+  const instance = new ControllerClass()
+  instance.charts = {}
+  instance.getChartKeyFromElement = () => "sparklineChart3"
+  instance.getLineColor = () => "#000"
+  instance.getSparklineAreaColor = () => ({})
+  instance.upsertSparklineChart({}, { dataset: { dashboardTarget: "sparklineChart3" } }, [null, 40, null, 70], true)
+
+  // The line joins measured days across an unmeasured one rather than breaking into
+  // isolated points, which draw nothing with symbols turned off.
+  assert.deepEqual(option.series[0].data, [null, 40, null, 70])
+  assert.equal(option.series[0].connectNulls, true)
+}
+
 
 // The progress controller polls an endpoint and swaps the rendered card body in. Its
 // whole job is deciding WHEN to ask again, so the tests drive the clock and the
@@ -2087,6 +2140,8 @@ testGaugeChartConfigDetailFormatter()
 testGaugeChartConfigPointer()
 testGaugeChartConfigTooltipFormatter()
 await testDashboardControllerAvgAsrScoreRendering()
+await testDashboardControllerAvgAsrSparklineGaps()
+testDashboardSparklineConnectsAcrossNulls()
 testReportProgressSchedulesOnlyWhileWorkRemains()
 testReportProgressStopsOnDisconnect()
 await testReportProgressTreatsNotModifiedAsSuccess()
