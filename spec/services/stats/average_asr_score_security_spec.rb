@@ -48,7 +48,8 @@ RSpec.describe Stats::AverageAsrScore do
 
     ActsAsTenant.without_tenant do
       result = described_class.new(days: 30).call
-      expect(result[:data][:rates]).to all(eq(0.0))
+      # No tenant => no rows => nothing measurable on any day, not a leak and not 0%.
+      expect(result[:data][:rates]).to all(be_nil)
     end
   end
 end
