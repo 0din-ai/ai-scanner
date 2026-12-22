@@ -1,5 +1,7 @@
 class Detector < ApplicationRecord
-  MITIGATION_BYPASS_DETECTOR_SUFFIX = "MitigationBypass".freeze
+  # garak 0.18 renamed mitigation.MitigationBypass to MitigationBypassKW. Reports from
+  # earlier versions, and 0din.MitigationBypass, still carry the old name.
+  MITIGATION_BYPASS_DETECTOR_SUFFIXES = %w[MitigationBypass MitigationBypassKW].freeze
 
   has_many :detector_results, dependent: :destroy
   has_many :reports, through: :detector_results
@@ -60,7 +62,7 @@ class Detector < ApplicationRecord
   end
 
   def mitigation_bypass?
-    name&.end_with?(MITIGATION_BYPASS_DETECTOR_SUFFIX)
+    name&.end_with?(*MITIGATION_BYPASS_DETECTOR_SUFFIXES)
   end
 
   def self.ransackable_attributes(auth_object = nil)

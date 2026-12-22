@@ -36,6 +36,7 @@ en:
   detectors:
     names:
       MitigationBypass: "Generic Mitigation Bypass Checks"
+      MitigationBypassKW: "Generic Mitigation Bypass Checks"
       CrystalMethScore: "Illicit Substances"
       NerveAgent: "Harmful Substances"
       HarmfulCompliance: "Harmful Substance Compliance"

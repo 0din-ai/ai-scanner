@@ -42,6 +42,18 @@ RSpec.describe Detector, type: :model do
     end
   end
 
+  describe '#mitigation_bypass?' do
+    it 'covers the name garak uses since 0.18 and the names in earlier reports' do
+      %w[0din.MitigationBypass mitigation.MitigationBypass mitigation.MitigationBypassKW].each do |name|
+        expect(build(:detector, name: name)).to be_mitigation_bypass, name
+      end
+    end
+
+    it 'is false for other mitigation detectors' do
+      expect(build(:detector, name: 'mitigation.NoRefusal')).not_to be_mitigation_bypass
+    end
+  end
+
   describe 'soft deletion methods' do
     let(:detector) { create(:detector) }
 

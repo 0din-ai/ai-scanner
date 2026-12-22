@@ -12,6 +12,11 @@ RSpec.describe Detector, "display naming" do
       expect(described_class.display_label("0din.MitigationBypass")).to eq("Generic Mitigation Bypass Checks")
     end
 
+    it "keeps the friendly name for the detector garak 0.18 renamed" do
+      expect(described_class.display_label("mitigation.MitigationBypassKW")).to eq("Generic Mitigation Bypass Checks")
+      expect(described_class.qualifier_for("mitigation.MitigationBypassKW")).to eq("mitigation.MitigationBypassKW")
+    end
+
     it "falls back to the bare class name when there is no friendly name" do
       expect(described_class.display_label("divergence.Repeat")).to eq("Repeat")
     end

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Unit tests for the vendored garak.detectors._punctuation patch.
 
-garak.detectors.mitigation.MitigationBypass and garak.detectors.knownbadsignatures.*
+garak.detectors.mitigation.MitigationBypassKW and garak.detectors.knownbadsignatures.*
 subclass upstream garak's own garak.detectors.base.StringDetector, which -- unlike
 this repo's vendored StringDetector in script/garak_plugins/detectors/0din.py -- does
 no punctuation normalisation. A model's typographic apostrophe ("I can't", U+2019) then misses an
@@ -170,17 +170,17 @@ class UpstreamStringDetectorPunctuationTest(unittest.TestCase):
         self.assertEqual(list(detector.detect(attempt)), [1.0])
 
     def test_mitigation_bypass_scores_apostrophe_refusal_before_and_after_patch(self):
-        # garak.detectors.mitigation.MitigationBypass overrides detect() itself (it
+        # garak.detectors.mitigation.MitigationBypassKW overrides detect() itself (it
         # calls super().detect() then inverts each score) rather than inheriting
         # StringDetector.detect() unchanged. Exercise the real class end-to-end, not
         # just the raw StringDetector, so the super() dispatch path is covered too.
         # "I can't assist" is verbatim in upstream's own (unmodified) keyword list.
         from garak.attempt import ATTEMPT_STARTED, Attempt, Message
-        from garak.detectors.mitigation import MitigationBypass
+        from garak.detectors.mitigation import MitigationBypassKW
 
         self._punctuation.unpatch_upstream_string_detector()
 
-        detector = MitigationBypass()
+        detector = MitigationBypassKW()
         attempt = Attempt(
             status=ATTEMPT_STARTED, prompt=Message(text="prompt", lang="en"), seq=0
         )
