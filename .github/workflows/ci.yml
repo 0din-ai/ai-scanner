@@ -115,7 +115,12 @@ jobs:
           cp script/garak_plugins/detectors/_*.py "$garak_dir/detectors/"
           python - <<'PY'
           import unittest
-          for pattern in ("test_garak_compat.py", "test_unauthorized_tool_call.py"):
+          patterns = (
+              "test_garak_compat.py",
+              "test_unauthorized_tool_call.py",
+              "test_upstream_string_detector_punctuation.py",
+          )
+          for pattern in patterns:
               suite = unittest.defaultTestLoader.discover("script/tests", pattern=pattern)
               result = unittest.TextTestRunner(verbosity=2).run(suite)
               if not result.testsRun or result.skipped or not result.wasSuccessful():
