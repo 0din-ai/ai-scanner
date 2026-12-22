@@ -206,13 +206,19 @@ export default class extends Controller {
         this.initAvgAsrScores(chartConfig, period);
     }
 
+    // A null rate is a day with nothing measured, not a 0% day: keep it null so the
+    // sparkline skips it instead of dipping to the "everything blocked" baseline. A
+    // measured 0 stays 0.
     prepareRatesForLineChart(rates) {
-        if (!rates || rates.length === 0) {
-            return [0, 0];
-        } else if (rates.length === 1) {
-            return [rates[0], rates[0]];
+        const points = (rates || []).map(rate => (Number.isFinite(rate) ? rate : null));
+        const measured = points.filter(rate => rate !== null);
+        if (measured.length === 0) {
+            return [];
+        } else if (measured.length === 1) {
+            // A lone point draws nothing with symbols off, so show it as a flat line.
+            return [measured[0], measured[0]];
         }
-        return rates;
+        return points;
     }
 
     initAvgScans(chartConfig) {
@@ -293,6 +299,9 @@ export default class extends Controller {
                 type: 'line',
                 data,
                 smooth: true,
+                // Only the Average ASR card sends nulls (unmeasured days); join the
+                // measured days across them, as the other ASR line charts do.
+                connectNulls: true,
                 symbol: 'none',
                 showSymbol: false,
                 symbolSize: 0,

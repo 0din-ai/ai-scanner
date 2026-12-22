@@ -36,7 +36,8 @@ module Stats
     # Returns: { score: (Float or nil), data: { dates: [...], rates: [...] } }
     # score is nil when nothing was measurable (see average_attack_success_rate);
     # the hash is serialized directly to JSON by DashboardStatsController, so nil
-    # becomes a JSON null the frontend must render as "N/A", not "0%".
+    # becomes a JSON null the frontend must render as "N/A", not "0%". Each entry of
+    # rates follows the same rule: nil for a period with nothing measurable.
     def call
       generate_response(
         average_attack_success_rate(@threshold),
@@ -98,23 +99,35 @@ module Stats
     end
 
     def time_series_success_rates(since_date, interval)
-      query = base_report_query(since_date)
       time_group = time_grouping_for_interval(interval)
+      # One row per report (its rate and period), then the mean of those per period -- the
+      # same average of per-report rates as the headline, rather than pooling a period's
+      # attempts, which let one large report outweigh the rest of its day.
+      per_report = base_report_query(since_date)
+                     .group("reports.id")
+                     .select(time_group.as("time_period"), success_rate_sql_expression.as("report_rate"))
 
-      query.group(time_group)
-           .order(time_group)
-           .select([ time_group.as("time_period"), success_rate_sql_expression.as("success_rate") ])
-           .to_a
-           .each_with_object({}) do |result, hash|
+      # Report.unscoped: the tenant scope is already inside per_report, and acts_as_tenant
+      # would otherwise add a reports.company_id condition the outer query cannot see.
+      Report.unscoped
+            .from(per_report, :per_report)
+            .group("per_report.time_period")
+            .order("per_report.time_period")
+            .select("per_report.time_period AS time_period", "AVG(per_report.report_rate) AS success_rate")
+            .to_a
+            .each_with_object({}) do |result, hash|
         hash[format_time_period(result.time_period, interval)] = result.success_rate.round(2)
       end
     end
 
+    # A period with no measurable report has no rate: nil, which the sparkline skips rather
+    # than plotting. 0.0 would read as "every attack was blocked", while the headline above
+    # returns nil for the same absence of data. A measured 0.0 is kept (it is in actual_data).
     def build_time_series_with_defaults(date_series, actual_data)
       date_series.map do |date|
         {
           date: date,
-          success_rate: actual_data[date] || 0.0
+          success_rate: actual_data[date]
         }
       end
     end

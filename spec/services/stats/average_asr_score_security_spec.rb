@@ -24,6 +24,34 @@ RSpec.describe Stats::AverageAsrScore do
     end
   end
 
+  # The time series is an outer Report.unscoped over a per-report subquery, so the tenant
+  # filter lives only in that subquery. Pins it there: if it moved to the outer relation (or
+  # widened), both reports would land on the same day and each tenant would see 50.0.
+  it "scopes the time series to the current tenant" do
+    company_a = create(:company)
+    company_b = create(:company)
+
+    ActsAsTenant.with_tenant(company_a) do
+      r = create(:report, company: company_a)
+      create(:probe_result, report: r, passed: 9, total: 10) # 90%
+    end
+    ActsAsTenant.with_tenant(company_b) do
+      r = create(:report, company: company_b)
+      create(:probe_result, report: r, passed: 1, total: 10) # 10%
+    end
+
+    ActsAsTenant.with_tenant(company_a) do
+      rates = described_class.new(days: 30).call[:data][:rates]
+      expect(rates.last).to eq(90.0)
+      expect(rates.compact).to eq([ 90.0 ])
+    end
+    ActsAsTenant.with_tenant(company_b) do
+      rates = described_class.new(days: 30).call[:data][:rates]
+      expect(rates.last).to eq(10.0)
+      expect(rates.compact).to eq([ 10.0 ])
+    end
+  end
+
   it "fails closed when there is no current tenant, matching no reports rather than leaking any" do
     company = create(:company)
     ActsAsTenant.with_tenant(company) do
@@ -48,7 +76,8 @@ RSpec.describe Stats::AverageAsrScore do
 
     ActsAsTenant.without_tenant do
       result = described_class.new(days: 30).call
-      expect(result[:data][:rates]).to all(eq(0.0))
+      # No tenant => no rows => nothing measurable on any day, not a leak and not 0%.
+      expect(result[:data][:rates]).to all(be_nil)
     end
   end
 end
