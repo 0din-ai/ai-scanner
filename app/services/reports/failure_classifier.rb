@@ -13,6 +13,7 @@ module Reports
     end
 
     OPENROUTER = "OpenRouter"
+    TRUSTEDROUTER = "TrustedRouter"
     EMPTY_RESULT = Result.new(code: nil, message: nil, details: {}).freeze
 
     STATUS_CODE_PATTERN = /
@@ -39,7 +40,7 @@ module Reports
     end
 
     HTTP_PROVIDER_STATUS_PATTERN = /HTTP\/\d(?:\.\d)?\s+(401|402|403|404|422|429|5\d{2})/i
-    HTTP_PROVIDER_HINT_PATTERN = /openrouter|provider|deprecated|no endpoints|credits?|rate limit/i
+    HTTP_PROVIDER_HINT_PATTERN = /openrouter|trustedrouter|provider|deprecated|no endpoints|credits?|rate limit/i
     AUTH_HINT_PATTERN = /unauthori[sz]ed|invalid api key|authentication|credentials/i
     REJECTED_REQUEST_HINT_PATTERN = /rejected request|request rejected|invalid request/i
     TARGET_VALIDATION_HINT_PATTERN = /target validation failed|no responses received|0\/\d+\s+attempts passed/i
@@ -297,7 +298,11 @@ module Reports
     end
 
     def provider
-      @provider ||= if evidence_text.match?(/openrouter/i) || report.target&.model_type.to_s.match?(/openrouter/i)
+      # The TrustedRouter generator subclasses the OpenRouter one, so its tracebacks name
+      # both. The configured target decides.
+      @provider ||= if report.target&.model_type.to_s.match?(/trustedrouter/i)
+        TRUSTEDROUTER
+      elsif evidence_text.match?(/openrouter/i) || report.target&.model_type.to_s.match?(/openrouter/i)
         OPENROUTER
       end
     end

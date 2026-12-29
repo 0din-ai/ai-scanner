@@ -338,6 +338,21 @@ class TestOpenRouterProviderError(unittest.TestCase):
         self.assertIn("suffix", decoded)
         self.assertNotIn("\ud800", decoded)
 
+    def test_a_trustedrouter_request_id_is_kept_in_the_record(self):
+        module = _load_plugin("openrouter_provider_rlog_id", "openrouter.py")
+        request_id = "rlog_" + "0a1b2c3d" * 4
+
+        def create(**_kwargs):
+            return _response(id=request_id)
+
+        generator = _generator(module, create)
+        stderr = io.StringIO()
+        with contextlib.redirect_stderr(stderr):
+            with self.assertRaises(module.ProviderError):
+                generator._call_model("hi", generations_this_call=1)
+        payload = json.loads(_stderr_records(stderr.getvalue())[0].split(" ", 1)[1])
+        self.assertEqual(payload["request_id"], request_id)
+
     def test_basic_prose_is_not_redacted_and_stays_model_unavailable(self):
         module = _load_plugin("openrouter_provider_basic_prose", "openrouter.py")
         message = "The basic model is unavailable"

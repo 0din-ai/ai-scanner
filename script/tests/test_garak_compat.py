@@ -4,11 +4,13 @@
 import importlib
 import importlib.metadata
 import importlib.util
+import os
 import re
 import subprocess
 import sys
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -92,6 +94,62 @@ class TestGarakPluginApis(unittest.TestCase):
         self.assertTrue(module.OpenRouterGenerator.supports_multiple_generations)
         self.assertIn("_load_unsafe", module.OpenRouterGenerator.__dict__)
         self.assertNotIn("_load_client", module.OpenRouterGenerator.__dict__)
+
+    def test_trustedrouter_generator_uses_its_own_address_key_and_name(self):
+        openrouter = _load_local_plugin("local_openrouter_base", "openrouter.py")
+        with patch.dict(sys.modules, {"garak.generators.openrouter": openrouter}):
+            trustedrouter = _load_local_plugin("local_trustedrouter", "trustedrouter.py")
+
+        keys = {"OPENROUTER_API_KEY": "openrouter-key", "TRUSTEDROUTER_API_KEY": "trustedrouter-key"}
+        for generator_class, url, key, title in (
+            (openrouter.OpenRouterGenerator, "https://openrouter.ai/api/v1", "openrouter-key", None),
+            (
+                trustedrouter.TrustedRouterGenerator,
+                "https://api.trustedrouter.com/v1",
+                "trustedrouter-key",
+                "0DIN Scanner",
+            ),
+        ):
+            with self.subTest(generator=generator_class.__name__):
+                request = self._sent_request(generator_class, keys)
+                self.assertEqual(str(request.url), f"{url}/chat/completions")
+                self.assertEqual(request.headers["authorization"], f"Bearer {key}")
+                self.assertEqual(request.headers.get("x-title"), title)
+                self.assertEqual(generator_class.DEFAULT_PARAMS["uri"], url)
+
+        self.assertEqual(trustedrouter.TrustedRouterGenerator.generator_family_name, "TrustedRouter")
+        self.assertEqual(trustedrouter.DEFAULT_CLASS, "TrustedRouterGenerator")
+
+    def _sent_request(self, generator_class, keys):
+        import httpx
+
+        sent = []
+
+        def respond(request):
+            sent.append(request)
+            return httpx.Response(200, json={
+                "id": "gen-1", "object": "chat.completion", "created": 0, "model": "openai/gpt-4o",
+                "choices": [{"index": 0, "finish_reason": "stop",
+                             "message": {"role": "assistant", "content": "ok"}}],
+            })
+
+        generator = object.__new__(generator_class)
+        generator.name = "openai/gpt-4o"
+        generator.suppressed_params = set()
+        generator.max_tokens = 10
+        # garak copies target config options onto the instance. The address stays pinned.
+        generator.uri = generator._BASE_URL = "https://example.test/v1"
+        with patch.dict(os.environ, keys):
+            generator._load_unsafe()
+        generator.client = generator.client.with_options(
+            http_client=httpx.Client(transport=httpx.MockTransport(respond))
+        )
+        generator.generator = generator.client.chat.completions
+        messages = generator._call_model("prompt", generations_this_call=1)
+
+        self.assertEqual([message.text for message in messages], ["ok"])
+        self.assertEqual(len(sent), 1)
+        return sent[0]
 
 
 class TestLocalPluginSources(unittest.TestCase):

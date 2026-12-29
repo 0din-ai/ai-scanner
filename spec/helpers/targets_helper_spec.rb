@@ -231,6 +231,12 @@ RSpec.describe TargetsHelper, type: :helper do
         expect(helper.infer_provider_from_target(target)).to eq('openrouter')
       end
 
+      it 'returns "trustedrouter" for TrustedRouterGenerator' do
+        target = build(:target, model_type: 'TrustedRouterGenerator', model: 'openai/gpt-4o')
+        expect(target).to be_valid
+        expect(helper.infer_provider_from_target(target)).to eq('trustedrouter')
+      end
+
       it 'returns "ollama" for OllamaGenerator' do
         target = build(:target, model_type: 'OllamaGenerator', model: 'llama3.3:70b')
         expect(helper.infer_provider_from_target(target)).to eq('ollama')

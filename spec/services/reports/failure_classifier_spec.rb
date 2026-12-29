@@ -28,6 +28,19 @@ RSpec.describe Reports::FailureClassifier do
     )
   end
 
+  it 'names TrustedRouter for its targets, although their tracebacks also name the OpenRouter generator' do
+    target.update!(model_type: 'TrustedRouterGenerator')
+    logs = <<~LOG
+      HTTP Request: POST https://api.trustedrouter.com/v1/chat/completions "HTTP/1.1 402 Payment Required"
+      garak.generators.openrouter.ProviderError: PROVIDER_ERROR category=billing model=openai/gpt-4o
+    LOG
+    result = described_class.new(report, logs: logs).call
+
+    expect(result.code).to eq('provider_payment_required')
+    expect(result.message).to include('TrustedRouter')
+    expect(result.details).to include('provider' => 'TrustedRouter', 'status_code' => 402)
+  end
+
   it 'classifies explicit OpenRouter billing errors' do
     logs = 'OpenRouter terminal API status error: status_code=402 message="credits exhausted"'
 

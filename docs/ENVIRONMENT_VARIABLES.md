@@ -34,6 +34,13 @@ Environment variables allow you to securely configure API keys and system settin
   - Format: API key from OpenRouter dashboard
   - Get your key at: https://openrouter.ai/keys
 
+### TrustedRouter
+- **TRUSTEDROUTER_API_KEY**: Your TrustedRouter API key for accessing multiple AI models
+  - Format: `sk-tr-...`
+  - Get your key at: https://trustedrouter.com/console/api-keys
+  - Available models: https://api.trustedrouter.com/v1/models
+  - Requests to TrustedRouter carry `X-Title: 0DIN Scanner`, which tells TrustedRouter that they come from Scanner
+
 ### Azure OpenAI
 - **AZURE_API_KEY**: Your Azure OpenAI service key
 - **AZURE_ENDPOINT**: Your Azure OpenAI endpoint URL

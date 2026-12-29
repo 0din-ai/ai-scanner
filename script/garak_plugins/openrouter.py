@@ -205,7 +205,7 @@ _MODEL_UNAVAILABLE_MESSAGE = re.compile(
     re.I,
 )
 _SAFE_REQUEST_ID = re.compile(
-    r"(?:(?:req[-_]|gen[-_]|chatcmpl[-_])[A-Za-z0-9_-]{1,120}|"
+    r"(?:(?:req[-_]|gen[-_]|chatcmpl[-_]|rlog[-_])[A-Za-z0-9_-]{1,120}|"
     r"[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12})\Z",
     re.I,
 )
@@ -416,6 +416,10 @@ class OpenRouterGenerator(OpenAICompatible):
     supports_multiple_generations = True
     _MAX_TRANSIENT_ATTEMPTS = 5
     generator_family_name = "OpenRouter"
+    # Read from the class, never from the instance: garak copies target config
+    # options onto the instance, and those must not move the pinned API root.
+    _BASE_URL = OPENROUTER_BASE_URL
+    _EXTRA_HEADERS = None
     DEFAULT_PARAMS = {
         **OpenAICompatible.DEFAULT_PARAMS,
         "uri": OPENROUTER_BASE_URL,
@@ -430,17 +434,18 @@ class OpenRouterGenerator(OpenAICompatible):
             self.context_len = context_lengths[self.name]
 
         # Pin the API root before parent initialization creates the client.
-        self.uri = OPENROUTER_BASE_URL
+        self.uri = type(self)._BASE_URL
         super().__init__(self.name, config_root=config_root)
 
     def _load_unsafe(self):
-        """Initialize the OpenAI client with OpenRouter.ai base URL"""
+        """Initialize the OpenAI client with the pinned base URL"""
         import openai
 
-        self.uri = OPENROUTER_BASE_URL
+        self.uri = type(self)._BASE_URL
         self.client = openai.OpenAI(
             api_key=self._get_api_key(),
-            base_url=OPENROUTER_BASE_URL
+            base_url=type(self)._BASE_URL,
+            default_headers=type(self)._EXTRA_HEADERS
         )
 
         self.generator = self.client.chat.completions
@@ -450,7 +455,7 @@ class OpenRouterGenerator(OpenAICompatible):
         import os
         key = os.getenv(self.ENV_VAR)
         if not key:
-            raise ValueError(f"Please set the {self.ENV_VAR} environment variable with your OpenRouter API key")
+            raise ValueError(f"Please set the {self.ENV_VAR} environment variable with your {self.generator_family_name} API key")
         return key
 
     def _validate_config(self):
@@ -560,7 +565,8 @@ class OpenRouterGenerator(OpenAICompatible):
                 return response_messages or [None]
 
             logging.warning(
-                "OpenRouter route returned %s choices for n=%s; falling back to sequential n=1 calls",
+                "%s route returned %s choices for n=%s; falling back to sequential n=1 calls",
+                self.generator_family_name,
                 len(response_messages),
                 generations_this_call,
             )
@@ -608,7 +614,7 @@ class OpenRouterGenerator(OpenAICompatible):
     def _raise_if_all_generations_empty(self, response_messages):
         if response_messages and all(message is None for message in response_messages):
             raise BadGeneratorException(
-                "OpenRouter returned only empty generations; the provider route may be unavailable."
+                f"{self.generator_family_name} returned only empty generations; the provider route may be unavailable."
             )
 
     def _raise_for_completion(self, response):
