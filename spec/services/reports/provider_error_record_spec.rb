@@ -183,6 +183,12 @@ RSpec.describe Reports::ProviderErrorRecord do
 
       expect(record.user_message).to end_with("Request ID: gen-123-abc.")
     end
+
+    it "keeps a TrustedRouter request id" do
+      request_id = "rlog_#{"0a1b2c3d" * 4}"
+      record = described_class.last_in(record_line("request_id" => request_id))
+      expect(record.request_id).to eq(request_id)
+    end
   end
 
   describe "#details" do

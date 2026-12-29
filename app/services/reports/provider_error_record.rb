@@ -36,7 +36,7 @@ module Reports
     MODEL_PATTERN = %r{\A[a-z0-9][a-z0-9._-]*/[a-z0-9][a-z0-9._:-]*\z}i
     PROVIDER_PATTERN = /\A[A-Za-z][A-Za-z0-9 ._-]{0,40}\z/
     CODE_PATTERN = /\A[a-z0-9_.-]{1,64}\z/i
-    REQUEST_ID_PATTERN = /\A(?:(?:req|gen|chatcmpl)[-_][A-Za-z0-9_-]{1,120}|\h{8}(?:-\h{4}){3}-\h{12})\z/
+    REQUEST_ID_PATTERN = /\A(?:(?:req|gen|chatcmpl|rlog)[-_][A-Za-z0-9_-]{1,120}|\h{8}(?:-\h{4}){3}-\h{12})\z/
     UNSAFE_ID_PATTERN = /sk[-_]|api[-_]?key|token|secret|password|bearer/i
     MESSAGE_LIMIT = 300
 

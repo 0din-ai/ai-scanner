@@ -205,7 +205,7 @@ _MODEL_UNAVAILABLE_MESSAGE = re.compile(
     re.I,
 )
 _SAFE_REQUEST_ID = re.compile(
-    r"(?:(?:req[-_]|gen[-_]|chatcmpl[-_])[A-Za-z0-9_-]{1,120}|"
+    r"(?:(?:req[-_]|gen[-_]|chatcmpl[-_]|rlog[-_])[A-Za-z0-9_-]{1,120}|"
     r"[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12})\Z",
     re.I,
 )
