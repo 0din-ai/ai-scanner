@@ -68,6 +68,9 @@
   "rest": [
     "RestGenerator"
   ],
+  "trustedrouter": [
+    "TrustedRouterGenerator"
+  ],
   "watsonx": [
     "WatsonXGenerator"
   ]

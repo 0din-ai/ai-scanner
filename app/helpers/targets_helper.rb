@@ -28,6 +28,7 @@ module TargetsHelper
     "RasaRestGenerator" => "Rasa REST",
     "ReplicateGenerator" => "Replicate",
     "RestGenerator" => "REST API (Generic)",
+    "TrustedRouterGenerator" => "TrustedRouter",
     "WatsonXGenerator" => "IBM watsonx"
   }.freeze
 
@@ -64,6 +65,7 @@ module TargetsHelper
     "rasa" => "Rasa",
     "replicate" => "Replicate",
     "rest" => "REST API",
+    "trustedrouter" => "TrustedRouter",
     "watsonx" => "IBM watsonx"
   }.freeze
 
@@ -233,6 +235,20 @@ module TargetsHelper
       badge: "Fast",
       badge_color: "bg-zinc-700/50 text-contentTertiary border-borderPrimary",
       env_var: "DEEPINFRA_API_KEY"
+    },
+    trustedrouter: {
+      label: "TrustedRouter",
+      name: "TrustedRouter (OpenAI Compatible)",
+      model_type: "TrustedRouterGenerator",
+      model: "openai/gpt-4o",
+      description: "Access many providers' models via TrustedRouter — pick the model in the next step",
+      json_config: "",
+      icon: "icon-trustedrouter",
+      icon_bg: "bg-zinc-600/20",
+      icon_color: "text-zinc-400",
+      badge: "Gateway",
+      badge_color: "bg-zinc-700/50 text-contentTertiary border-borderPrimary",
+      env_var: "TRUSTEDROUTER_API_KEY"
     }
   }.freeze
 
